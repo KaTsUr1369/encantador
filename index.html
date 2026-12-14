@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preço de Venda de Encantamento</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#efeee9,#15161a);--card:light-dark(#fff,#1f2126);--ink:light-dark(#1b1a18,#ecebe6);
+--mut:light-dark(#5d5a55,#a5a39d);--line:light-dark(#d9d6cf,#33363d);--band:#25232e;--em:#7b4fd6;--em2:light-dark(#5b34b0,#b9a0ff);--soft:light-dark(#f6f5f1,#191b1f)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:750;letter-spacing:-.01em}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+header.band{background:var(--band);color:#f1efe9;padding-bottom:0}
+header h1{font-size:clamp(28px,4.5vw,40px);text-wrap:balance}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#cfccc5;margin-bottom:12px}
+.dot{width:9px;height:9px;border-radius:50%;background:#888}.dot.on{background:#b9a0ff}.dot.warn{background:#e8c03a}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:#cfccc5;border:0;border-radius:8px 8px 0 0;padding:12px 18px;font:600 16px system-ui,sans-serif;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+select,input:not([type=checkbox]),textarea{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-height:42px;width:100%}
+textarea{min-height:140px;resize:vertical}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.btn{background:var(--em);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.sm{padding:4px 10px;min-height:34px;font-size:14px;white-space:nowrap}
+.x{background:transparent;border:0;color:var(--mut);cursor:pointer;min-width:44px;min-height:44px;font-size:22px;border-radius:8px}
+.x:hover{color:#d33;background:var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.mcat{font-size:26px;margin:28px 0 0;padding-bottom:8px;border-bottom:2px solid var(--em)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:20px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,24px)}
+.mt{margin-top:24px}
+h2{font-size:22px;margin-bottom:12px}h3{font-size:17px;margin:20px 0 8px}
+.unit{font-size:14px;color:var(--mut);margin:0 0 10px}
+.mt-tab{border:1px solid var(--line)}.mt-tab td,.mt-tab th{padding:7px 8px;border:1px solid var(--line)}.mt-tab thead th{background:var(--soft)}
+.mt-tab td:not(:first-child),.mt-tab th:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
+.mt-tab .na{color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
+.legend b{color:var(--ink)}
+.line{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px 10px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+.line.one{grid-template-columns:minmax(0,1fr)}
+.pr{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;padding-bottom:9px}
+.f{display:flex;flex-direction:column;gap:3px}.f>span,.pl{font-size:12px;color:var(--mut);font-weight:600;display:block}
+.lt{grid-column:1/-1;font-weight:700;color:var(--em2);font-size:14px;margin-bottom:-2px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
+.pick button{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;min-height:40px;font-weight:600;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--em);border-color:var(--em);color:#fff}
+.step{font-size:18px;margin:0 0 10px}.steps-guide{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:#b9b6ae;margin:8px 0 12px}.steps-guide b{color:#f1efe9}
+details.eqd{margin-top:12px}details.eqd summary{cursor:pointer;color:var(--mut);font-size:14px}
+.det{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut)}.det:empty{display:none}.det b{color:var(--ink);font-weight:600;white-space:nowrap}
+.lf{grid-column:1/-1;display:flex;align-items:end;gap:12px}.lf .f{width:90px}.lf .pr{margin-left:auto}
+.addrow{margin:0 0 8px}.pick button.clr{color:#c0392b;border-color:#e3b5ae}
+.ccoins{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:10px}
+.cres{margin:0;display:grid;gap:4px}.cres dt{color:var(--mut);font-size:14px;margin-top:10px}.cres dd{margin:0;font-weight:700;font-size:18px}.cres dd.big{font-size:clamp(24px,3.2vw,34px);font-weight:800;color:var(--em2);line-height:1.15}
+.hint{color:var(--mut);font-size:14px;margin:4px 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.res{position:sticky;top:16px}
+.xd{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mut);margin:0 0 14px;white-space:nowrap}.xd input{width:110px}
+.total{font-size:clamp(26px,3.6vw,38px);font-weight:800;line-height:1.15;text-wrap:balance;font-variant-numeric:tabular-nums}
+.stacks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 8px}
+.stk{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pile{display:flex;flex-direction:column-reverse;align-items:center;height:110px}
+.coin{width:40px;height:12px;border-radius:50%;margin-top:-3px;box-shadow:inset 0 -3px 0 rgb(0 0 0/.3),inset 0 2px 0 rgb(255 255 255/.45)}
+.stk b{font-size:20px;font-variant-numeric:tabular-nums}
+.stk span{font-size:13px;color:var(--mut)}
+.eq{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.eq dd{margin:0;text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq dt{color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:5px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.num{width:84px}
+.scroll{overflow-x:auto}.tall{max-height:70vh;overflow-y:auto}
+#v-tabela .full{grid-column:1/-1}
+@media(min-width:641px){
+ #enchT,#svcT,#buys{width:auto;min-width:100%}
+ #enchT th,#enchT td{white-space:nowrap;padding:6px 8px}
+ #enchT input[data-k=n],#svcT input[data-k=n]{min-width:200px}
+ #enchT input[data-k=g],#svcT input[data-k=d]{min-width:150px}
+ #enchT select,#svcT select,#buys select{min-width:120px}
+ #enchT thead th{position:sticky;top:0;z-index:2;background:var(--card)}
+}
+.menu.wide{grid-template-columns:1fr}.legend+.step{margin-top:18px}
+.empty{padding:28px 0;text-align:center;color:var(--mut)}
+.notes{white-space:pre-wrap}
+.share{background:light-dark(#eee6fb,#231b36);border:1px solid light-dark(#d3c3f3,#3d2f63);border-radius:12px;padding:14px 16px;margin-bottom:20px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.res{position:static}}
+@media(max-width:640px){.line{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.line .it{grid-column:1/-1}
+ .mt-tab{font-size:14px}.mt-tab td,.mt-tab th{padding:6px 3px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:13px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Preço de Venda de Encantamento</h1>
+<p class="steps-guide"><span><b>1.</b> Veja os preços no <b>Cardápio</b></span><span><b>2.</b> Monte e some em <b>Fazer pedido</b></span><span><b>3.</b> Livros, purificar e brilho ficam em <b>Serviços</b></span></p>
+<div class="status"><i class="dot" id="dot"></i><span id="stTxt">Carregando preços…</span></div>
+<nav role="tablist" id="nav"></nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+<section id="v-cardapio">
+ <div class="card" id="ownerLogin" hidden style="margin-bottom:20px;max-width:640px"><h2>Modo dono</h2>
+  <p class="hint">Cole a sua chave de acesso do GitHub (token com permissão de escrita só no repositório deste site). Ela fica salva só neste navegador.</p>
+  <input type="password" id="ghTok" placeholder="github_pat_…" autocomplete="off" aria-label="Chave de acesso do GitHub">
+  <div class="row"><button class="btn" id="ghIn">Entrar</button><span class="hint" id="ghMsg"></span></div>
+ </div>
+ <div class="legend" id="legend"></div>
+ <h2 class="step mt">Escolha o tipo de encantamento</h2>
+ <div class="pick" id="catPick"></div>
+ <div class="row"><input type="search" id="mSearch" placeholder="Ou busque um encantamento…" aria-label="Buscar encantamento" style="max-width:420px"></div>
+ <div id="menu"></div>
+</section>
+
+<section id="v-pedido" class="grid" hidden>
+ <div class="card">
+  <h2 class="step">1. O que você quer adicionar?</h2>
+  <div class="pick addrow"><button id="addEnc">+ Encantamento</button><button id="addSvc">+ Serviço</button><button id="clear" class="clr">Limpar</button></div>
+  <h2 class="step mt">2. Escolha os detalhes</h2>
+  <div id="lines"></div>
+ </div>
+ <aside class="card res" aria-live="polite">
+  <h2 class="step">3. Total a pagar</h2>
+  <label class="xd">Desconto no pedido (%)<input type="number" id="xDisc" min="0" max="100" step="any" placeholder="0" inputmode="decimal"></label>
+  <div class="total" id="total">0</div>
+  <div class="hint" id="totalSub"></div>
+  <div class="stacks" id="stacks"></div>
+  <details class="eqd"><summary>Ver o valor em uma moeda só</summary><dl class="eq" id="eq"></dl></details>
+  <p class="hint" id="savings"></p>
+  <button class="btn" id="copyQuote">Copiar orçamento</button>
+ </aside>
+</section>
+
+<section id="v-servicos" hidden>
+ <div class="card" style="max-width:820px"><h2>Serviços</h2>
+  <p class="hint">Serviços com preço fixo, além de encantar. Clique em “+ Pedido” para somar na calculadora.</p>
+  <div class="scroll"><table class="mt-tab" id="svcMenu"></table></div>
+ </div>
+</section>
+
+<section id="v-compra" hidden>
+ <div class="grid">
+  <div class="card"><h2 class="step">1. Quanto você vai comprar?</h2>
+   <p class="hint">Quanto o encantador paga a outros jogadores por cada unidade de insumo. Digite a quantidade de cada um.</p>
+   <div class="scroll"><table class="mt-tab" id="buyTab"></table></div>
+   <div class="row"><button class="btn ghost" id="buyClr">Limpar</button></div>
+  </div>
+  <aside class="card res" aria-live="polite"><h2 class="step">2. Total da compra</h2>
+   <div class="total" id="buyTot"></div>
+   <p class="hint" id="buyList"></p>
+  </aside>
+ </div>
+</section>
+
+<section id="v-comissao" hidden>
+ <div class="grid">
+  <div class="card"><h2 class="step">1. Porcentagem de comissão</h2>
+   <label class="f" style="max-width:260px"><span>Comissão do funcionário (%)</span><input type="number" id="comP" min="0" max="100" step="any" inputmode="decimal"></label>
+   <p class="hint" id="comPh"></p>
+   <h2 class="step mt">2. Valor da venda</h2>
+   <div class="pick"><button id="comUse">Usar o total do pedido atual</button><button id="comClr">Limpar</button></div>
+   <p class="hint">Ou digite quanto o cliente pagou, em cada moeda:</p>
+   <div class="ccoins" id="comCoins"></div>
+  </div>
+  <aside class="card res" aria-live="polite"><h2 class="step">3. Resultado</h2>
+   <dl class="cres" id="comRes"></dl>
+  </aside>
+ </div>
+</section>
+
+<section id="v-tabela" hidden>
+ <div class="card share" id="pubBox" hidden style="margin-bottom:24px"><b>Modo dono do site.</b> Edite à vontade; os clientes só veem depois de publicar.
+  <div class="row"><button class="btn" id="pubBtn">Publicar no site</button><span id="pubMsg" class="hint" style="margin:0">Tudo publicado.</span><button class="btn ghost" id="ghOut" style="margin-left:auto">Sair do modo dono</button></div>
+ </div>
+ <div class="cols">
+  <div class="card full"><h2>Encantamentos</h2>
+   <p class="hint">Cada nível é um encantamento feito na mesa. Preço de 1 nível = preço por nível × multiplicador do nível (tabela ao lado). Categoria agrupa no cardápio; digite um nome novo para criar outra. Preço 0 aparece como “A definir”.</p>
+   <input type="search" id="enSearch" placeholder="Buscar encantamento ou categoria…" aria-label="Buscar encantamento">
+   <div class="scroll tall" style="margin-top:10px"><table id="enchT" class="stack"></table></div>
+   <div class="row"><button class="btn ghost" id="addEn">+ Encantamento</button></div>
+  </div>
+  <div class="card"><h2>Multiplicador por nível</h2>
+   <p class="hint">1 = todos os níveis custam o mesmo. Ex.: 2 no nível V faz o nível V custar o dobro do preço por nível.</p>
+   <table id="lvT"></table>
+   <h3>Moedas e arredondamento</h3>
+   <div id="coins"></div>
+   <label style="display:block;margin-top:10px">Frações de Bronze
+    <select id="round"><option value="up">Arredondar para cima</option><option value="near">Para o mais próximo</option><option value="down">Para baixo</option><option value="none">Não arredondar</option></select></label>
+  </div>
+  <div class="card"><h2>Serviços</h2>
+   <p class="hint">Preço fixo por vez (Books, Purify, Tune…). Aparecem na aba Serviços.</p>
+   <div class="scroll"><table id="svcT" class="stack"></table></div>
+   <div class="row"><button class="btn ghost" id="addSv">+ Serviço</button></div>
+   <h3>Preço de compra (insumos)</h3>
+   <p class="hint">Quanto o encantador paga a outros jogadores por unidade. Aparece na aba Preço de compra.</p>
+   <div class="scroll"><table id="buys" class="stack"></table></div>
+   <div class="row"><button class="btn ghost" id="addBuy">+ Insumo</button></div>
+  </div>
+ </div>
+ <div class="card mt"><h2>Backup da tabela</h2>
+  <p class="hint">Use isto só para guardar uma cópia ou voltar ao padrão.</p>
+  <textarea id="cfgTxt" placeholder="Cole aqui uma configuração copiada"></textarea>
+  <div class="row"><button class="btn" id="cfgCopy">Copiar configuração</button><button class="btn ghost" id="cfgLoad">Carregar texto colado</button><button class="btn ghost" id="reset">Restaurar padrão</button></div>
+ </div>
+</section>
+
+<section id="v-regras" hidden>
+ <div class="cols">
+  <div class="card"><h2>Como o preço é calculado</h2>
+   <ol id="rulesList"></ol>
+  </div>
+  <div class="card"><h2>Regras extras</h2>
+   <textarea id="notes" placeholder="Anote aqui outras regras do encantador…" hidden></textarea>
+   <div class="notes" id="notesView"></div>
+  </div>
+ </div>
+</section>
+</div></main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const EMBED=/*EMBED*/{"cfg":null,"remote":"precos.json","gh":{"owner":"KaTsUr1369","repo":"encantador","path":"precos.json"}};
+const E=(n,g,max)=>({n,g,max,v:0,c:1});
+const DEF={rates:[10,10,10,10],coinN:['Bronze','Prata','Ouro','Diamante','Netherite'],
+ ench:[E('Sharpness','Arma',5),E('Smite','Arma',5),E('Bane of Arthropods','Arma',5),E('Sweeping Edge','Arma',3),E('Looting','Arma',3),E('Fire Aspect','Arma',2),
+  E('Protection','Armadura',4),E('Fire Protection','Armadura',4),E('Feather Falling','Armadura',4),E('Thorns','Armadura',3),
+  E('Power','Arco',5),E('Punch','Arco',2),E('Flame','Arco',1),E('Infinity','Arco',1),
+  E('Piercing','Besta',4),E('Quick Charge','Besta',3),E('Impaling','Tridente',5),E('Riptide','Tridente',3),
+  E('Luck of the Sea','Pesca',3),E('Lure','Pesca',3),
+  E('Spell Power','Magia',5),E('Amplify Spell','Magia',5),E('Spell Infinity','Magia',1),E('Magic Protection','Magia',4),E('Energize','Magia',5),E('Discharge','Magia',3),E('Purification','Magia',3),
+  E('Might','Mods',5),E('Voltaic Shot','Mods',1),E('Quick Knife','Mods',2),E('Density','Mods',5),E('Illegal enchantment','Mods',1)],
+ lvMul:[1,1,1,1,1],
+ svcs:[{n:'Separar encantamentos de um livro',d:'Books',v:0,c:1},{n:'Fundir dois livros',d:'Books',v:0,c:1},{n:'Purificar (tirar maldição)',d:'Purify, por maldição',v:0,c:1},{n:'Atenuar o brilho do encantamento',d:'Tune, por item',v:0,c:1}],
+ buy:[{n:'Pena',v:0,c:0},{n:'Tinta de Lula',v:0,c:0},{n:'Garrafa de XP',v:0,c:0}],
+ round:'up',com:10,notes:''};
+const COL=['#c47a3a','#c9ced6','#e8c03a','#3fd6c9','#4a4247','#9b6bd6','#d65b5b'];
+const $=s=>document.querySelector(s),clone=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const num=(v,d=0)=>Number.isFinite(+v)?+v:d;
+const ix=(v,len,d=0)=>{v=Math.trunc(num(v,d));return v>=0&&v<len?v:d};
+const ROM=['Nenhum','I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const rom=k=>ROM[k]||String(k);
+const MAXL=10;
+function sanitize(c){
+ const o=clone(DEF);if(!c||typeof c!=='object')return o;
+ if(Array.isArray(c.coinN)&&c.coinN.length>=2)o.coinN=c.coinN.slice(0,7).map(String);
+ o.rates=o.coinN.slice(1).map((_,i)=>Math.max(1,num(Array.isArray(c.rates)?c.rates[i]:10,10)));
+ const nc=o.coinN.length;
+ if(Array.isArray(c.ench))o.ench=c.ench.map(e=>({n:String(e.n??''),g:String(e.g??''),max:Math.min(MAXL,Math.max(1,Math.trunc(num(e.max,1)))),v:Math.max(0,num(e.v)),c:ix(e.c,nc)}));
+ o.lvMul=Array.isArray(c.lvMul)?c.lvMul.slice(0,MAXL).map(v=>Math.max(0,num(v,1))):o.lvMul;
+ const fx=a=>a.map(u=>({n:String(u.n??''),d:String(u.d??''),v:Math.max(0,num(u.v)),c:ix(u.c,nc)}));
+ if(Array.isArray(c.svcs))o.svcs=fx(c.svcs);
+ if(Array.isArray(c.buy))o.buy=fx(c.buy).map(({n,v,c})=>({n,v,c}));
+ o.com=Math.min(100,Math.max(0,num(c.com,10)));
+ o.round=['up','near','down','none'].includes(c.round)?c.round:'up';
+ o.notes=String(c.notes??'');fixLv(o);return o;
+}
+function fixLv(o){const need=Math.max(5,...o.ench.map(e=>e.max));while(o.lvMul.length<need)o.lvMul.push(1)}
+let cfg=sanitize(EMBED&&EMBED.cfg||load('ench-cfg',DEF));
+let order=load('ench-order',[]);
+let cv=[];const calcCv=()=>{cv=[1];cfg.rates.forEach((r,i)=>cv.push(cv[i]*r))};
+const fmt=n=>(+(+n).toFixed(2)).toLocaleString('pt-BR');
+const rnd=v=>{const r=cfg.round;return r==='up'?Math.ceil(v-1e-9):r==='down'?Math.floor(v+1e-9):r==='near'?Math.round(v):v};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+const split=v=>{v=+(+v).toFixed(2);const o=[];for(let c=cv.length-1;c>=0;c--){const n=c?Math.floor(v/cv[c]+1e-9):+v.toFixed(2);if(n){o.push([n,c]);v-=n*cv[c]}}return o};
+const joinE=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:(a[0]||'');
+const mix=v=>{const p=split(v);return p.length?joinE(p.map(([n,c])=>fmt(n)+' '+cfg.coinN[c])):'0 '+cfg.coinN[0]};
+const TBD='A definir';
+const pt=v=>v>0?mix(rnd(v)):TBD;
+/* preço de 1 nível k (1 = nível I) e de subir de fr até to */
+const lvP=(e,k)=>e?e.v*cv[e.c]*(cfg.lvMul[k-1]??1):0;
+const encCost=(e,fr,to)=>{let s=0;for(let k=fr+1;k<=to;k++)s+=lvP(e,k);return s};
+const grpOf=e=>e.g||'Outros';
+
+/* ---------- Estado ---------- */
+let pending=0;const setPub=(t,c)=>{const e=$('#pubMsg');e.textContent=t;e.style.color=c==='warn'?'#e0a800':c==='on'?'var(--em2)':''};
+let isOwner=false,dirty=0;
+const setSt=(t,c)=>{$('#stTxt').textContent=t;$('#dot').className='dot '+(c||'')};
+const saveOrder=()=>store('ench-order',order);
+function cfgChanged(){store('ench-cfg',cfg);dirty=1;
+ if(isOwner){pending=1;store('ench-draft',cfg);setPub('Alterações ainda não publicadas.','warn')}}
+
+/* ---------- Cálculo ---------- */
+function calc(L){
+ if(L.k==='enc'){const e=cfg.ench[L.i];const b=encCost(e,L.fr,L.to)*L.n;return{b}}
+ if(L.k==='svc'){const u=cfg.svcs[L.i];return{b:u?u.v*cv[u.c]*L.n:0}}
+ return{b:0}
+}
+
+/* ---------- Cardápio ---------- */
+let selG=load('ench-selg','Todos');
+const cats=()=>[...new Set(cfg.ench.map(grpOf))];
+function renderMenu(){
+ const q=$('#mSearch').value.trim().toLowerCase();
+ $('#legend').innerHTML='<span><b>Moedas:</b></span>'+cfg.coinN.slice(1).map((n,i)=>`<span>${fmt(cfg.rates[i])} ${esc(cfg.coinN[i])} = <b>1 ${esc(n)}</b></span>`).join('')+
+  '<span>Cada nível é <b>um encantamento</b>: Sharpness V = 5 encantamentos</span>';
+ const cs=cats();if(selG!=='Todos'&&selG!=='Serviços'&&!cs.includes(selG))selG='Todos';
+ $('#catPick').innerHTML=['Todos',...cs,'Serviços'].map(g=>`<button data-g="${esc(g)}" aria-pressed="${!q&&g===selG}">${esc(g)}</button>`).join('');
+ const gs={};cfg.ench.forEach((e,i)=>{const g=grpOf(e);if(q?!(e.n+' '+g).toLowerCase().includes(q):(selG!=='Todos'&&selG!==g))return;(gs[g]??=[]).push(i)});
+ const card=(g,ids)=>{const mx=Math.max(...ids.map(i=>cfg.ench[i].max));const lv=Array.from({length:mx},(_,k)=>k+1);
+  return`<h2 class="mcat">${esc(g)}</h2><div class="menu wide"><article class="card"><p class="unit">Preço para encantar do zero até o nível. Se o item já tem o encantamento, ou você traz o livro, paga só os níveis que faltam (monte em Fazer pedido).</p><div class="scroll"><table class="mt-tab"><thead><tr><th>Encantamento</th>${lv.map(k=>`<th>${rom(k)}</th>`).join('')}<th></th></tr></thead><tbody>${ids.map(i=>{const e=cfg.ench[i];return`<tr><td>${esc(e.n)}</td>${lv.map(k=>k<=e.max?`<td${e.v>0?'':' class="na"'}>${esc(pt(encCost(e,0,k)))}</td>`:'<td class="na">—</td>').join('')}<td style="width:1%"><button class="btn ghost sm" data-add="${i}">+ Pedido</button></td></tr>`}).join('')}</tbody></table></div></article></div>`};
+ let h=Object.entries(gs).map(([g,ids])=>card(g,ids)).join('');
+ if(!q&&(selG==='Serviços'||selG==='Todos')&&cfg.svcs.length||q&&cfg.svcs.some(u=>u.n.toLowerCase().includes(q)))
+  h+=`<h2 class="mcat">Serviços</h2><div class="menu"><article class="card"><table class="mt-tab"><tbody>${cfg.svcs.filter(u=>!q||u.n.toLowerCase().includes(q)).map(u=>`<tr><td>${esc(u.n)}${u.d?`<br><small class="hint">${esc(u.d)}</small>`:''}</td><td>${esc(pt(u.v*cv[u.c]))}</td></tr>`).join('')}</tbody></table></article></div>`;
+ $('#menu').innerHTML=h||'<div class="empty">Nada encontrado.</div>';
+}
+$('#catPick').addEventListener('click',e=>{const g=e.target.dataset.g;if(g==null)return;selG=g;store('ench-selg',g);$('#mSearch').value='';renderMenu()});
+$('#menu').addEventListener('click',e=>{const i=e.target.dataset.add;if(i==null)return;const en=cfg.ench[+i];order.push({k:'enc',i:+i,fr:0,to:en.max,n:1});refresh(1);toast(en.n+' adicionado ao pedido')});
+$('#mSearch').addEventListener('input',renderMenu);
+
+/* ---------- Pedido ---------- */
+const F=(l,h)=>`<label class="f"><span>${l}</span>${h}</label>`;
+const encOpts=sel=>{const gs={};cfg.ench.forEach((e,i)=>(gs[grpOf(e)]??=[]).push(i));
+ return Object.entries(gs).map(([g,ids])=>`<optgroup label="${esc(g)}">${ids.map(i=>`<option value="${i}"${i==sel?' selected':''}>${esc(cfg.ench[i].n)}</option>`).join('')}</optgroup>`).join('')};
+const detHtml=L=>{if(L.k!=='enc')return'';const e=cfg.ench[L.i];if(!e)return'';const p=[];
+ for(let k=L.fr+1;k<=L.to;k++)p.push(`<span>Nível ${rom(k)}: <b>${esc(pt(lvP(e,k)*L.n))}</b></span>`);
+ return p.length>1?p.join(''):''};
+function lineHtml(L,i){
+ let body;
+ if(L.k==='enc'){const e=cfg.ench[L.i];
+  body=`<div class="it">${F('Encantamento',`<select data-i="${i}" data-f="i" aria-label="Encantamento">${encOpts(L.i)}</select>`)}</div>`+
+   F('Nível atual',`<select data-i="${i}" data-f="fr" aria-label="Nível atual">${Array.from({length:e.max},(_,k)=>`<option value="${k}"${k==L.fr?' selected':''}>${k?rom(k):'Nenhum'}</option>`).join('')}</select>`)+
+   F('Nível desejado',`<select data-i="${i}" data-f="to" aria-label="Nível desejado">${Array.from({length:e.max-L.fr},(_,j)=>L.fr+1+j).map(k=>`<option value="${k}"${k==L.to?' selected':''}>${rom(k)}</option>`).join('')}</select>`)}
+ else body=`<div class="it">${F('Serviço',`<select data-i="${i}" data-f="i" aria-label="Serviço">${cfg.svcs.map((u,k)=>`<option value="${k}"${k==L.i?' selected':''}>${esc(u.n)}</option>`).join('')}</select>`)}</div>`;
+ return`<div class="line${L.k==='svc'?' one':''}"><div class="lt">${i+1}. ${L.k==='enc'?'Encantamento':'Serviço'}</div>${body}<div class="lf">${F(L.k==='enc'?'Itens':'Qtd',`<input type="number" min="1" value="${L.n}" data-i="${i}" data-f="n" aria-label="Quantidade">`)}<div class="pr"><span class="pl">Preço</span><span id="pr${i}">${esc(pt(calc(L).b))}</span></div><button class="x" data-del="${i}" aria-label="Remover">×</button></div><div class="det" id="dt${i}">${detHtml(L)}</div></div>`;
+}
+const fixOrderAll=()=>{order=order.filter(L=>L&&(L.k==='enc'?cfg.ench[L.i]:L.k==='svc'?cfg.svcs[L.i]:0));
+ order.forEach(L=>{if(L.k!=='enc')return;const m=cfg.ench[L.i].max;L.fr=Math.min(Math.max(0,L.fr|0),m-1);L.to=Math.min(Math.max(L.fr+1,L.to|0),m)})};
+const renderLines=()=>{$('#lines').innerHTML=order.length?order.map(lineHtml).join(''):'<div class="empty">Seu pedido está vazio. Escolha acima o que quer adicionar.</div>'};
+const prices=()=>order.forEach((L,i)=>{const e=document.getElementById('pr'+i),d=document.getElementById('dt'+i);if(e)e.textContent=pt(calc(L).b);if(d)d.innerHTML=detHtml(L)});
+let xd=Math.min(100,Math.max(0,num(load('ench-xd',0))));
+function result(){
+ let sub=0,undef=0;for(const L of order){const b=calc(L).b;if(b>0)sub+=rnd(b);else undef++}
+ const tot=xd>0?rnd(sub*(1-xd/100)):sub;
+ $('#total').textContent=mix(tot);
+ $('#totalSub').textContent=(order.length?`${order.length} ${order.length>1?'linhas':'linha'} no pedido`:'Adicione encantamentos para ver o total')+(undef?` · ${undef} sem preço definido (não somado)`:'');
+ const parts=cv.map((_,i)=>cv.length-1-i).map(c=>({c,n:0}));split(tot).forEach(([n,c])=>{parts.find(p=>p.c===c).n=n});
+ $('#stacks').style.gridTemplateColumns=`repeat(${parts.length},minmax(0,1fr))`;
+ $('#stacks').innerHTML=parts.map(p=>`<div class="stk"><div class="pile">${`<i class="coin" style="background:${COL[p.c]||'#888'}"></i>`.repeat(Math.min(Math.ceil(p.n),10))}</div><b>${fmt(p.n)}</b><span>${esc(cfg.coinN[p.c])}</span></div>`).join('');
+ $('#eq').innerHTML=cv.map((_,c)=>`<dt>${esc(cfg.coinN[c])}</dt><dd>${fmt(tot/cv[c])}</dd>`).join('');
+ $('#savings').textContent=xd>0?`Desconto de ${fmt(xd)}% no pedido: −${mix(sub-tot)} (antes: ${mix(sub)}).`:'';
+ saveOrder();return{tot,sub};
+}
+const refresh=lines=>{calcCv();lines?renderLines():prices();result()};
+$('#lines').addEventListener('change',e=>{const t=e.target,i=t.dataset.i,f=t.dataset.f;if(i==null)return;const L=order[i];
+ if(f==='n')L.n=Math.max(1,Math.trunc(+t.value)||1);else L[f]=+t.value;
+ if(L.k==='enc'&&f==='i'){L.fr=0;L.to=cfg.ench[L.i].max}
+ if(f==='fr'&&L.to<=L.fr)L.to=L.fr+1;
+ refresh(f!=='n')});
+$('#lines').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!=null){order.splice(d,1);refresh(1)}});
+$('#addEnc').onclick=()=>{if(!cfg.ench.length)return toast('Nenhum encantamento cadastrado');order.push({k:'enc',i:0,fr:0,to:cfg.ench[0].max,n:1});refresh(1)};
+$('#addSvc').onclick=()=>{if(!cfg.svcs.length)return toast('Nenhum serviço cadastrado');order.push({k:'svc',i:0,n:1});refresh(1)};
+$('#clear').onclick=()=>{order=[];xd=0;$('#xDisc').value='';store('ench-xd',0);refresh(1)};
+if(xd)$('#xDisc').value=xd;
+$('#xDisc').addEventListener('input',e=>{xd=Math.min(100,Math.max(0,num(e.target.value)));store('ench-xd',xd);result()});
+const lineName=L=>{if(L.k==='enc'){const e=cfg.ench[L.i];return`${e.n} (${L.fr?rom(L.fr):'Nenhum'} → ${rom(L.to)}, ${L.to-L.fr} ${L.to-L.fr>1?'níveis':'nível'})`}return cfg.svcs[L.i]?.n||'?'};
+$('#copyQuote').onclick=()=>{const{tot,sub}=result();
+ const ls=order.map(L=>`${L.n}x ${lineName(L)}: ${pt(calc(L).b)}`);
+ navigator.clipboard.writeText(ls.join('\n')+(xd>0?`\nDesconto: ${fmt(xd)}% (−${mix(sub-tot)})`:'')+`\nTotal: ${mix(tot)}`).then(()=>toast('Orçamento copiado'),()=>toast('Não foi possível copiar'))};
+
+/* ---------- Serviços ---------- */
+function renderSvc(){$('#svcMenu').innerHTML=cfg.svcs.length?'<tbody>'+cfg.svcs.map((u,i)=>`<tr><td>${esc(u.n)}${u.d?`<br><small class="hint">${esc(u.d)}</small>`:''}</td><td>${esc(pt(u.v*cv[u.c]))}</td><td style="width:1%"><button class="btn ghost sm" data-sv="${i}">+ Pedido</button></td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="empty">Nenhum serviço cadastrado.</td></tr></tbody>'}
+$('#svcMenu').addEventListener('click',e=>{const i=e.target.dataset.sv;if(i==null)return;order.push({k:'svc',i:+i,n:1});refresh(1);toast('Serviço adicionado ao pedido')});
+
+/* ---------- Tabela (só dono) ---------- */
+const cs=c=>cfg.coinN.map((n,i)=>`<option value="${i}"${i==c?' selected':''}>${esc(n)}</option>`).join('');
+const inp=(a,i,k,v,extra='')=>`<input data-a="${a}" data-i="${i}" data-k="${k}" value="${esc(v)}" ${extra}>`;
+const del=(a,i)=>`<button class="x" data-rm="${a}" data-i="${i}" aria-label="Remover">×</button>`;
+const td=(l,h)=>`<td data-l="${l}">${h}</td>`;
+function renderEnch(){const q=$('#enSearch').value.trim().toLowerCase();
+ $('#enchT').innerHTML='<thead><tr><th>Encantamento</th><th>Categoria</th><th>Nível máx.</th><th>Preço por nível</th><th>Moeda</th><th></th></tr></thead><tbody>'+cfg.ench.map((e,i)=>(q&&!(e.n+' '+e.g).toLowerCase().includes(q))?'':`<tr>${td('Encantamento',inp('ench',i,'n',e.n))}${td('Categoria',inp('ench',i,'g',e.g,'list="ecats"'))}${td('Nível máx.',inp('ench',i,'max',e.max,`class="num" type="number" min="1" max="${MAXL}"`))}${td('Preço por nível',inp('ench',i,'v',e.v,'class="num" type="number" step="any" min="0"'))}${td('Moeda',`<select data-a="ench" data-i="${i}" data-k="c">${cs(e.c)}</select>`)}<td>${del('ench',i)}</td></tr>`).join('')+'</tbody>'+
+ `<datalist id="ecats">${cats().map(g=>`<option value="${esc(g)}">`).join('')}</datalist>`}
+function renderCfg(){
+ $('#coins').innerHTML=cfg.rates.map((_,i)=>i+1).map(c=>`<label style="display:flex;gap:10px;align-items:center;margin:6px 0;white-space:nowrap">1 ${esc(cfg.coinN[c])} =<input class="num" type="number" min="1" data-rate="${c-1}" value="${cfg.rates[c-1]}">${esc(cfg.coinN[c-1])}</label>`).join('');
+ $('#round').value=cfg.round;
+ $('#lvT').innerHTML='<tr><th>Nível</th><th>Multiplicador</th></tr>'+cfg.lvMul.map((m,k)=>`<tr><td>${rom(k+1)}</td><td><input class="num" type="number" min="0" step="any" data-lv="${k}" value="${m}"></td></tr>`).join('');
+ renderEnch();
+ const fx=(a,arr,desc)=>'<thead><tr><th>'+(a==='buy'?'Insumo':'Serviço')+'</th>'+(desc?'<th>Descrição</th>':'')+'<th>Preço</th><th>Moeda</th><th></th></tr></thead><tbody>'+arr.map((u,i)=>`<tr>${td('Nome',inp(a,i,'n',u.n))}${desc?td('Descrição',inp(a,i,'d',u.d)):''}${td('Preço',inp(a,i,'v',u.v,'class="num" type="number" step="any" min="0"'))}${td('Moeda',`<select data-a="${a}" data-i="${i}" data-k="c">${cs(u.c)}</select>`)}<td>${del(a,i)}</td></tr>`).join('')+'</tbody>';
+ $('#svcT').innerHTML=fx('svcs',cfg.svcs,1);$('#buys').innerHTML=fx('buy',cfg.buy,0);
+}
+const TXT=new Set(['n','g','d']);
+const tab=$('#v-tabela');
+tab.addEventListener('input',e=>{if(!isOwner)return;const t=e.target;
+ if(t.dataset.rate!=null)cfg.rates[t.dataset.rate]=Math.max(1,+t.value||1);
+ else if(t.dataset.lv!=null)cfg.lvMul[t.dataset.lv]=Math.max(0,num(t.value,1));
+ else if(t.dataset.a){const o=cfg[t.dataset.a][t.dataset.i],k=t.dataset.k;
+  if(TXT.has(k))o[k]=t.value;else if(k==='max')o.max=Math.min(MAXL,Math.max(1,Math.trunc(+t.value)||1));else o[k]=Math.max(0,+t.value||0)}
+ else if(t.id==='round')cfg.round=t.value;
+ else if(t.id==='enSearch')return renderEnch();else return;
+ cfgChanged()});
+tab.addEventListener('change',e=>{const d=e.target.dataset;if(d.a==='ench'&&d.k==='max'){const n=cfg.lvMul.length;fixLv(cfg);if(cfg.lvMul.length!==n)renderCfg()}if(d.a==='ench'&&d.k==='g')renderEnch()});
+tab.addEventListener('click',e=>{const t=e.target;if(!t.dataset.rm||!isOwner)return;const a=t.dataset.rm,i=+t.dataset.i;cfg[a].splice(i,1);
+ const kind=a==='ench'?'enc':a==='svcs'?'svc':null;
+ if(kind)order=order.filter(L=>{if(L.k!==kind)return true;if(L.i===i)return false;if(L.i>i)L.i--;return true});
+ renderCfg();cfgChanged()});
+$('#addEn').onclick=()=>{$('#enSearch').value='';cfg.ench.push({n:'Novo encantamento',g:(cfg.ench[cfg.ench.length-1]||{}).g||'Mods',max:1,v:0,c:1});renderCfg();cfgChanged()};
+$('#addSv').onclick=()=>{cfg.svcs.push({n:'Novo serviço',d:'',v:0,c:1});renderCfg();cfgChanged()};
+$('#addBuy').onclick=()=>{cfg.buy.push({n:'Novo insumo',v:0,c:0});renderCfg();cfgChanged()};
+$('#notes').addEventListener('input',e=>{if(!isOwner)return;cfg.notes=e.target.value;$('#notesView').textContent=cfg.notes;cfgChanged()});
+$('#cfgCopy').onclick=()=>{const s=JSON.stringify(cfg);navigator.clipboard.writeText(s).then(()=>toast('Configuração copiada'),()=>{$('#cfgTxt').value=s;toast('Copie o texto da caixa')})};
+$('#cfgLoad').onclick=()=>{try{const c=JSON.parse($('#cfgTxt').value);if(!Array.isArray(c.ench))throw 0;cfg=sanitize(c);fixOrderAll();renderAllViews();cfgChanged();toast('Tabela carregada')}catch(e){toast('Texto inválido')}};
+let arm=0;$('#reset').onclick=e=>{const b=e.target;if(!arm){arm=1;b.textContent='Clique de novo para confirmar';setTimeout(()=>{arm=0;b.textContent='Restaurar padrão'},3000);return}
+ arm=0;b.textContent='Restaurar padrão';cfg=sanitize(DEF);fixOrderAll();renderAllViews();cfgChanged();toast('Tabela restaurada')};
+
+/* ---------- Regras ---------- */
+function renderRules(){
+ const conv=cfg.coinN.slice(1).map((n,i)=>`1 ${esc(n)} = ${fmt(cfg.rates[i])} ${esc(cfg.coinN[i])}`).join(' · ');
+ const muls=cfg.lvMul.some(m=>m!==1)?`<li>Multiplicador por nível: ${cfg.lvMul.map((m,k)=>`${rom(k+1)} ×${fmt(m)}`).join(', ')}.</li>`:'';
+ $('#rulesList').innerHTML=`<li>Encantar é feito um nível por vez: Sharpness V = 5 encantamentos (I, II, III, IV e V).</li><li>O preço de cada nível é o preço por nível do encantamento${cfg.lvMul.some(m=>m!==1)?' × o multiplicador do nível':''}. Do zero até o nível escolhido, somam-se todos os níveis.</li>${muls}<li>Se o item já tem o encantamento, ou se você traz o livro, o nível que você já tem conta como nível atual: paga só os níveis que faltam.</li><li>Serviços (separar ou fundir livros, purificar, atenuar o brilho) têm preço fixo por vez.</li><li>“${TBD}” = o preço ainda não foi definido pelo encantador.</li><li>${conv}.</li>`;
+ $('#notesView').textContent=cfg.notes||'Nenhuma regra extra.';
+ if(document.activeElement!==$('#notes'))$('#notes').value=cfg.notes;
+}
+
+/* ---------- Comissão ---------- */
+let comV=load('ench-comv',[]);
+function renderCom(){
+ const n=cfg.coinN.length;comV=Array.from({length:n},(_,c)=>Math.max(0,num(comV[c])));
+ const p=$('#comP');if(document.activeElement!==p)p.value=cfg.com;p.disabled=!isOwner;
+ $('#comPh').textContent=isOwner?'Só você (dono) muda esta porcentagem. Publique para os funcionários verem.':'Definida pelo dono.';
+ const box=$('#comCoins');if(!box.contains(document.activeElement))box.innerHTML=cfg.coinN.map((_,i)=>n-1-i).map(c=>F(esc(cfg.coinN[c]),`<input type="number" min="0" step="any" inputmode="decimal" data-cc="${c}" value="${comV[c]||''}" placeholder="0">`)).join('');
+ const sale=comV.reduce((s,v,c)=>s+v*cv[c],0),com=rnd(sale*cfg.com/100);
+ $('#comRes').innerHTML=`<dt>Valor da venda</dt><dd>${esc(mix(sale))}</dd><dt>Comissão do funcionário (${fmt(cfg.com)}%)</dt><dd class="big">${esc(mix(com))}</dd><dt>Fica para a loja</dt><dd>${esc(mix(Math.max(0,sale-com)))}</dd>`;
+ store('ench-comv',comV)}
+$('#comCoins').addEventListener('input',e=>{const c=e.target.dataset.cc;if(c==null)return;comV[c]=Math.max(0,num(e.target.value));renderCom()});
+$('#comP').addEventListener('input',e=>{if(!isOwner)return;cfg.com=Math.min(100,Math.max(0,num(e.target.value)));cfgChanged();renderCom()});
+$('#comUse').onclick=()=>{const{tot}=result();comV=cfg.coinN.map(()=>0);split(tot).forEach(([v,c])=>comV[c]=v);$('#comCoins').innerHTML='';renderCom();toast(order.length?'Usando o total do pedido':'O pedido está vazio')};
+$('#comClr').onclick=()=>{comV=[];$('#comCoins').innerHTML='';renderCom()};
+
+/* ---------- Preço de compra ---------- */
+let buyQ=load('ench-buyq',[]);
+function buyTotals(){let t=0;const ls=[];cfg.buy.forEach((u,i)=>{const q=Math.max(0,num(buyQ[i]));const e=document.getElementById('bs'+i);if(!q){if(e)e.textContent='—';return}const v=q*u.v*cv[u.c];t+=v;ls.push(`${fmt(q)}× ${u.n}`);if(e)e.textContent=pt(v)});
+ $('#buyTot').textContent=mix(rnd(t));$('#buyList').textContent=ls.length?ls.join(' · '):'Digite as quantidades para ver o total.';store('ench-buyq',buyQ)}
+function renderBuy(){const box=$('#buyTab');if(box.contains(document.activeElement))return buyTotals();
+ box.innerHTML='<thead><tr><th>Insumo</th><th>Preço por unidade</th><th>Qtd</th><th>Subtotal</th></tr></thead><tbody>'+cfg.buy.map((u,i)=>`<tr><td>${esc(u.n)}</td><td>${esc(pt(u.v*cv[u.c]))}</td><td><input class="num" type="number" min="0" step="1" inputmode="numeric" data-bq="${i}" value="${num(buyQ[i])||''}" placeholder="0" aria-label="Quantidade de ${esc(u.n)}"></td><td id="bs${i}">—</td></tr>`).join('')+'</tbody>';buyTotals()}
+$('#buyTab').addEventListener('input',e=>{const i=e.target.dataset.bq;if(i==null)return;buyQ[i]=Math.max(0,num(e.target.value));buyTotals()});
+$('#buyClr').onclick=()=>{buyQ=[];$('#buyTab').innerHTML='';renderBuy()};
+
+/* ---------- Abas ---------- */
+const SH=['#comissao','#compra'];const staff=SH.includes(location.hash)||!!load('ench-staff',0);if(SH.includes(location.hash))store('ench-staff',1);
+const NAMES={cardapio:'Cardápio',pedido:'Fazer pedido',servicos:'Serviços',compra:'Preço de compra',comissao:'Comissão',tabela:'Tabela de preços',regras:'Regras'};
+let views=['cardapio','pedido','servicos','compra','regras'].concat(staff?['comissao']:[]),cur='cardapio';
+function buildNav(){$('#nav').innerHTML=views.map(v=>`<button role="tab" data-t="${v}" aria-selected="${v===cur}">${NAMES[v]}</button>`).join('')}
+function show(t){if(!views.includes(t))t='cardapio';cur=t;buildNav();Object.keys(NAMES).forEach(v=>$('#v-'+v).hidden=v!==t);
+ if(t==='cardapio')renderMenu();if(t==='servicos')renderSvc();if(t==='regras')renderRules();if(t==='comissao')renderCom();if(t==='compra')renderBuy();if(t==='tabela')renderCfg();
+ if(t==='pedido'&&dirty){dirty=0;fixOrderAll();refresh(1)}}
+$('#nav').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;show(t);try{history.replaceState(null,'','#'+t)}catch(x){}});
+function renderAllViews(){calcCv();fixOrderAll();renderMenu();renderSvc();renderRules();renderCom();renderBuy();refresh(1);if(isOwner&&!tab.contains(document.activeElement))renderCfg()}
+calcCv();renderAllViews();show(location.hash.slice(1));
+
+/* ---------- Modo dono (GitHub) ---------- */
+const GH={tok:'',owner:EMBED.gh.owner,repo:EMBED.gh.repo,path:EMBED.gh.path};
+async function ghReq(method,body){
+ const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`+(method==='GET'?'?t='+Date.now():''),{method,cache:'no-store',
+  headers:{Authorization:'Bearer '+GH.tok,Accept:'application/vnd.github+json'},body:body?JSON.stringify(body):undefined});
+ if(!r.ok)throw r.status;return r.json()}
+const ghErr=e=>e===401?'Chave inválida ou expirada.':(e===403||e===404)?'A chave não tem permissão de escrita neste repositório.':'Não foi possível falar com o GitHub. Tente de novo.';
+function enterOwner(){isOwner=true;views=['cardapio','pedido','servicos','compra','comissao','tabela','regras'];
+ $('#pubBox').hidden=false;$('#ownerLogin').hidden=true;$('#notes').hidden=false;$('#notesView').hidden=true;
+ const dr=load('ench-draft',null);if(dr){cfg=sanitize(dr);pending=1;renderAllViews();setPub('Rascunho não publicado recuperado.','warn')}
+ show('tabela')}
+GH.tok=load('ench-gh','');
+if(GH.tok)setTimeout(enterOwner,0);
+else if(location.hash==='#dono'||EMBED.dono){$('#ownerLogin').hidden=false;$('#ghTok').focus()}
+$('#ghIn').onclick=async()=>{const t=$('#ghTok').value.trim();if(!t)return;$('#ghMsg').textContent='Verificando…';GH.tok=t;
+ try{await ghReq('GET');store('ench-gh',t);$('#ghTok').value='';$('#ghMsg').textContent='';enterOwner()}catch(e){GH.tok='';$('#ghMsg').textContent=ghErr(e)}};
+$('#ghOut').onclick=()=>{store('ench-gh','');GH.tok='';isOwner=false;location.hash='';location.reload()};
+$('#pubBtn').onclick=async()=>{const b=$('#pubBtn');b.disabled=true;setPub('Publicando…');
+ try{const cur=await ghReq('GET');const bytes=new TextEncoder().encode(JSON.stringify(cfg,null,1));let bin='';bytes.forEach(x=>bin+=String.fromCharCode(x));
+  await ghReq('PUT',{message:'Atualiza preços pelo modo dono',content:btoa(bin),sha:cur.sha});
+  pending=0;store('ench-draft',null);setPub('Publicado! Os clientes veem em 1 a 10 minutos.','on')}
+ catch(e){setPub(ghErr(e),'warn')}b.disabled=false};
+window.addEventListener('beforeunload',e=>{if(isOwner&&pending){e.preventDefault();e.returnValue=''}});
+
+/* ---------- Preços ao vivo ---------- */
+const stamp=w=>setSt(w&&!isNaN(w)?'Preços atualizados em '+w.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Tabela de preços','on');
+let lastTxt='';
+const pull=async()=>{try{const r=await fetch(EMBED.remote+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const txt=await r.text();
+ if(txt!==lastTxt&&!(isOwner&&pending)){lastTxt=txt;const d=JSON.parse(txt);cfg=sanitize(d&&d.cfg?d.cfg:d);store('ench-cfg',cfg);renderAllViews()}
+ const lm=r.headers.get('last-modified');stamp(lm?new Date(lm):null)}
+ catch(e){setSt('Não foi possível carregar os preços mais novos — mostrando a última versão','warn')}};
+pull();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});setInterval(()=>{if(!document.hidden)pull()},60000);
+}
+</script>
+</body>
+</html>
