@@ -1,0 +1,294 @@
+{
+ "rates": [
+  10,
+  10,
+  10,
+  10
+ ],
+ "coinN": [
+  "Bronze",
+  "Prata",
+  "Ouro",
+  "Diamante",
+  "Netherite"
+ ],
+ "ench": [
+  {
+   "n": "Sharpness",
+   "g": "Arma",
+   "max": 5,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Smite",
+   "g": "Arma",
+   "max": 5,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Bane of Arthropods",
+   "g": "Arma",
+   "max": 5,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Sweeping Edge",
+   "g": "Arma",
+   "max": 3,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Looting",
+   "g": "Arma",
+   "max": 3,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Fire Aspect",
+   "g": "Arma",
+   "max": 2,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Protection",
+   "g": "Armadura",
+   "max": 4,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Fire Protection",
+   "g": "Armadura",
+   "max": 4,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Feather Falling",
+   "g": "Armadura",
+   "max": 4,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Thorns",
+   "g": "Armadura",
+   "max": 3,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Power",
+   "g": "Arco",
+   "max": 5,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Punch",
+   "g": "Arco",
+   "max": 2,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Flame",
+   "g": "Arco",
+   "max": 1,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Infinity",
+   "g": "Arco",
+   "max": 1,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Piercing",
+   "g": "Besta",
+   "max": 4,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Quick Charge",
+   "g": "Besta",
+   "max": 3,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Impaling",
+   "g": "Tridente",
+   "max": 5,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Riptide",
+   "g": "Tridente",
+   "max": 3,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Luck of the Sea",
+   "g": "Pesca",
+   "max": 3,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Lure",
+   "g": "Pesca",
+   "max": 3,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Spell Power",
+   "g": "Magia",
+   "max": 5,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Amplify Spell",
+   "g": "Magia",
+   "max": 5,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Spell Infinity",
+   "g": "Magia",
+   "max": 1,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Magic Protection",
+   "g": "Magia",
+   "max": 4,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Energize",
+   "g": "Magia",
+   "max": 5,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Discharge",
+   "g": "Magia",
+   "max": 3,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Purification",
+   "g": "Magia",
+   "max": 3,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Might",
+   "g": "Mods",
+   "max": 5,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Voltaic Shot",
+   "g": "Mods",
+   "max": 1,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Quick Knife",
+   "g": "Mods",
+   "max": 2,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Density",
+   "g": "Mods",
+   "max": 5,
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Illegal enchantment",
+   "g": "Mods",
+   "max": 1,
+   "v": 0,
+   "c": 1
+  }
+ ],
+ "lvMul": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "svcs": [
+  {
+   "n": "Separar encantamentos de um livro",
+   "d": "Books",
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Fundir dois livros",
+   "d": "Books",
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Purificar (tirar maldição)",
+   "d": "Purify, por maldição",
+   "v": 0,
+   "c": 1
+  },
+  {
+   "n": "Atenuar o brilho do encantamento",
+   "d": "Tune, por item",
+   "v": 0,
+   "c": 1
+  }
+ ],
+ "buy": [
+  {
+   "n": "Pena",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Tinta de Lula",
+   "v": 0,
+   "c": 0
+  },
+  {
+   "n": "Garrafa de XP",
+   "v": 0,
+   "c": 0
+  }
+ ],
+ "round": "up",
+ "com": 10,
+ "notes": ""
+}
