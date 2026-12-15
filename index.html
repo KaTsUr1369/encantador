@@ -185,7 +185,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
  <div class="legend" id="legend"></div>
  <h2 class="step mt">Escolha o tipo de encantamento</h2>
  <div class="pick" id="catPick"></div>
- <div class="row"><div class="seg" role="group" aria-label="Idioma dos nomes" id="langSeg"><span>Nomes em</span><button data-lang="pt">Português</button><button data-lang="en">Inglês</button></div><input type="search" id="mSearch" placeholder="Busque um encantamento ou um item (ex.: espada, botas)…" aria-label="Buscar encantamento ou item" style="max-width:480px"></div>
+ <div class="row"><div class="seg" role="group" aria-label="Idioma dos nomes" id="langSeg"><span>Nomes em</span><button data-lang="pt">Português</button><button data-lang="en">Inglês</button></div><div class="seg" role="group" aria-label="Ordem pela quantidade de níveis" id="sortSeg"><span>Níveis</span><button data-sort="desc">Decrescente</button><button data-sort="asc">Crescente</button></div><input type="search" id="mSearch" placeholder="Busque um encantamento ou um item (ex.: espada, botas)…" aria-label="Buscar encantamento ou item" style="max-width:480px"></div>
  <div id="menu"></div>
 </section>
 
@@ -398,7 +398,8 @@ function calc(L){
 }
 
 /* ---------- Cardápio ---------- */
-let selG=load('ench-selg','Todos');const open=new Set();
+let selG=load('ench-selg','Todos');
+let sortDir=load('ench-sort','desc')==='asc'?'asc':'desc';const open=new Set();
 const cats=()=>[...new Set(cfg.ench.map(grpOf))];
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function renderMenu(){
@@ -417,6 +418,8 @@ function renderMenu(){
  const card=(g,ids)=>{const mx=Math.max(...ids.map(i=>cfg.ench[i].max));const lv=Array.from({length:mx},(_,k)=>k+1);const cu=g==='Maldição';const cols=lv.length+2+(cu?2:0);
   return`<h2 class="mcat"><i class="chip" style="--c:${gcol(g)}"></i>${esc(g)}</h2><div class="menu"><article class="card"><p class="unit">${cu?'O encantador pode <b>pôr</b> uma maldição no item (coluna do nível) ou <b>retirar</b> uma que o item já tem (coluna Retirar).':'Preço para encantar do zero até o nível.'} Toque em <b>i</b> para ver o que faz e os itens que aceitam.</p><div class="scroll"><table class="mt-tab"><thead><tr><th>${cu?'Maldição':'Encantamento'}</th>${lv.map(k=>`<th>${cu?'Pôr ':''}${rom(k)}</th>`).join('')}<th></th>${cu?'<th>Retirar</th><th></th>':''}</tr></thead><tbody>${ids.map(i=>{const e=cfg.ench[i],x=infoOf(e),op=open.has(i);
    return`<tr><td><div class="en">${x?`<button class="ib" data-inf="${i}" aria-expanded="${op}" aria-label="O que faz ${esc(nm(e))}">i</button>`:''}<span>${esc(nm(e))}${tagHtml(x)}${nameLang==='pt'&&enOf(e)&&enOf(e)!==e.n?`<small>${esc(enOf(e))}</small>`:''}${hits[i]?`<span class="hitm">Aceita: ${esc(hits[i].join(', '))}</span>`:''}</span></div></td>${lv.map(k=>k<=e.max?`<td>${coins(encCost(e,0,k))}</td>`:'<td class="na">—</td>').join('')}<td class="act"><button class="btn ghost sm" data-add="${i}">${cu?'+ Pôr':'+ Pedido'}</button></td>${cu?`<td>${coins(e.rm?e.rm*cv[e.c]:0)}</td><td class="act"><button class="btn ghost sm" data-rmv="${i}">+ Retirar</button></td>`:''}</tr>`+(op&&x?infoHtml(x,cols):'')}).join('')}</tbody></table></div></article></div>`};
+ const coll=new Intl.Collator('pt-BR');const dir=sortDir==='asc'?1:-1;
+ for(const g in gs)gs[g].sort((a,b)=>dir*(cfg.ench[a].max-cfg.ench[b].max)||coll.compare(nm(cfg.ench[a]),nm(cfg.ench[b])));
  let h=Object.entries(gs).map(([g,ids])=>card(g,ids)).join('');
  $('#menu').innerHTML=h||'<div class="empty">Nada encontrado.</div>';
 }
@@ -429,6 +432,9 @@ $('#mSearch').addEventListener('input',renderMenu);
 const paintLang=()=>document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===nameLang));
 $('#langSeg').addEventListener('click',e=>{const l=e.target.dataset.lang;if(!l||l===nameLang)return;nameLang=l;store('ench-lang',l);paintLang();renderMenu();renderLines();result();renderRules()});
 paintLang();
+const paintSort=()=>document.querySelectorAll('#sortSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sortDir));
+$('#sortSeg').addEventListener('click',e=>{const d=e.target.dataset.sort;if(!d||d===sortDir)return;sortDir=d;store('ench-sort',d);paintSort();renderMenu()});
+paintSort();
 
 /* ---------- Pedido ---------- */
 const F=(l,h)=>`<label class="f"><span>${l}</span>${h}</label>`;
