@@ -654,12 +654,6 @@
    "c": 0
   },
   {
-   "n": "Pacote Inquebrável III: armadura completa + espada",
-   "d": "5 itens com Inquebrável III",
-   "v": 300,
-   "c": 0
-  },
-  {
    "n": "Atenuar o brilho do encantamento",
    "d": "Tune, por item",
    "v": 0,
@@ -685,5 +679,13 @@
  ],
  "round": "up",
  "com": 10,
- "notes": ""
+ "notes": "",
+ "combos": [
+  {
+   "n": "Inquebrável III: armadura completa + espada",
+   "d": "Inquebrável III em 5 itens: 4 peças de armadura e a espada",
+   "v": 300,
+   "c": 0
+  }
+ ]
 }

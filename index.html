@@ -146,6 +146,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 #v-tabela .full{grid-column:1/-1}
 @media(min-width:641px){
  #enchT,#svcT,#buys{width:auto;min-width:100%}
+ #comboT input[data-k=n]{min-width:280px}#comboT input[data-k=d]{min-width:420px}#comboT select{min-width:120px}
  #enchT th,#enchT td{white-space:nowrap;padding:6px 8px}
  #enchT input[data-k=n],#svcT input[data-k=n]{min-width:200px}
  #enchT input[data-k=g],#svcT input[data-k=d]{min-width:150px}
@@ -192,7 +193,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 <section id="v-pedido" class="grid" hidden>
  <div class="card">
   <h2 class="step">1. O que você quer adicionar?</h2>
-  <div class="pick addrow"><button id="addEnc">+ Encantamento</button><button id="addSvc">+ Serviço</button><button id="addRm">+ Retirar maldição</button><button id="clear" class="clr">Limpar</button></div>
+  <div class="pick addrow"><button id="addEnc">+ Encantamento</button><button id="addSvc">+ Serviço</button><button id="addCb2">+ Combo</button><button id="addRm">+ Retirar maldição</button><button id="clear" class="clr">Limpar</button></div>
   <h2 class="step mt">2. Escolha os detalhes</h2>
   <div id="lines"></div>
  </div>
@@ -209,6 +210,10 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 </section>
 
 <section id="v-servicos" hidden>
+ <div class="card" style="max-width:820px;margin-bottom:24px" id="comboBox"><h2>Combos</h2>
+  <p class="hint">Pacotes com preço fechado, mais baratos que pedir cada encantamento separado. Clique em “+ Pedido” para somar na calculadora.</p>
+  <div class="scroll"><table class="mt-tab" id="comboMenu"></table></div>
+ </div>
  <div class="card" style="max-width:820px"><h2>Serviços</h2>
   <p class="hint">Serviços com preço fixo, além de encantar. Clique em “+ Pedido” para somar na calculadora.</p>
   <div class="scroll"><table class="mt-tab" id="svcMenu"></table></div>
@@ -255,6 +260,11 @@ th{font-size:14px;color:var(--mut);font-weight:600}
    <input type="search" id="enSearch" placeholder="Buscar encantamento ou categoria…" aria-label="Buscar encantamento">
    <div class="scroll tall" style="margin-top:10px"><table id="enchT" class="stack"></table></div>
    <div class="row"><button class="btn ghost" id="addEn">+ Encantamento</button><button class="btn ghost" id="addMiss">+ Adicionar os que faltam do modpack</button></div>
+  </div>
+  <div class="card full"><h2>Combos</h2>
+   <p class="hint">Pacotes com preço fechado. Na descrição, diga o que vem no combo (ex.: Inquebrável III em 4 peças de armadura + espada). Aparecem em Fazer pedido e na aba Serviços.</p>
+   <div class="scroll"><table id="comboT" class="stack"></table></div>
+   <div class="row"><button class="btn ghost" id="addCb">+ Combo</button></div>
   </div>
   <div class="card"><h2>Multiplicador por nível</h2>
    <p class="hint">1 = todos os níveis custam o mesmo. Ex.: 2 no nível V faz o nível V custar o dobro do preço por nível.</p>
@@ -305,6 +315,7 @@ const DEF={rates:[10,10,10,10],coinN:['Bronze','Prata','Ouro','Diamante','Nether
  ench:MODPACK.map(([id,n,g,max])=>({id,n,g,max,v:0,c:1})),
  lvMul:[1,1,1,1,1],
  svcs:[{n:'Separar encantamentos de um livro',d:'Books',v:0,c:1},{n:'Fundir dois livros',d:'Books',v:0,c:1},{n:'Retirar outra maldição',d:'Para maldições sem preço próprio',v:0,c:0},{n:'Atenuar o brilho do encantamento',d:'Tune, por item',v:0,c:1}],
+ combos:[{n:'Inquebrável III: armadura completa + espada',d:'Inquebrável III em 5 itens: 4 peças de armadura e a espada',v:0,c:0}],
  buy:[{n:'Pena',v:0,c:0},{n:'Tinta de Lula',v:0,c:0},{n:'Garrafa de XP',v:0,c:0}],
  round:'up',com:10,notes:''};
 const COL=['#c47a3a','#c9ced6','#e8c03a','#3fd6c9','#4a4247','#9b6bd6','#d65b5b'];
@@ -329,6 +340,7 @@ function sanitize(c){
  o.lvMul=Array.isArray(c.lvMul)?c.lvMul.slice(0,MAXL).map(v=>Math.max(0,num(v,1))):o.lvMul;
  const fx=a=>a.map(u=>({n:String(u.n??''),d:String(u.d??''),v:Math.max(0,num(u.v)),c:ix(u.c,nc)}));
  if(Array.isArray(c.svcs))o.svcs=fx(c.svcs);
+ if(Array.isArray(c.combos))o.combos=fx(c.combos);
  if(Array.isArray(c.buy))o.buy=fx(c.buy).map(({n,v,c})=>({n,v,c}));
  o.com=Math.min(100,Math.max(0,num(c.com,10)));
  o.round=['up','near','down','none'].includes(c.round)?c.round:'up';
@@ -393,6 +405,7 @@ function cfgChanged(){store('ench-cfg',cfg);dirty=1;
 function calc(L){
  if(L.k==='enc'){const e=cfg.ench[L.i];return{b:encCost(e,L.fr,L.to)*L.n}}
  if(L.k==='svc'){const u=cfg.svcs[L.i];return{b:u?u.v*cv[u.c]*L.n:0}}
+ if(L.k==='combo'){const u=cfg.combos[L.i];return{b:u?u.v*cv[u.c]*L.n:0}}
  if(L.k==='rm'){const e=cfg.ench[L.i];return{b:e&&e.rm?e.rm*cv[e.c]*L.n:0}}
  return{b:0}
 }
@@ -440,7 +453,7 @@ paintSort();
 const F=(l,h)=>`<label class="f"><span>${l}</span>${h}</label>`;
 const encOpts=sel=>{const gs={};cfg.ench.forEach((e,i)=>(gs[grpOf(e)]??=[]).push(i));
  return Object.entries(gs).map(([g,ids])=>`<optgroup label="${esc(g)}">${ids.map(i=>`<option value="${i}"${i==sel?' selected':''}>${esc(nm(cfg.ench[i]))}</option>`).join('')}</optgroup>`).join('')};
-const detHtml=L=>{if(L.k!=='enc')return'';const e=cfg.ench[L.i];if(!e)return'';const p=[];
+const detHtml=L=>{if(L.k==='combo'){const u=cfg.combos[L.i];return u&&u.d?`<span>Inclui: <b>${esc(u.d)}</b></span>`:''}if(L.k!=='enc')return'';const e=cfg.ench[L.i];if(!e)return'';const p=[];
  for(let k=L.fr+1;k<=L.to;k++)p.push(`<span>Nível ${rom(k)}: <b>${esc(pt(lvP(e,k)*L.n))}</b></span>`);
  const x=infoOf(e);return(p.length>1?p.join(''):'')+(x?`<span>Aceita: <b>${esc(x.a)}</b></span>`:'')};
 function lineHtml(L,i){
@@ -449,11 +462,12 @@ function lineHtml(L,i){
   body=`<div class="it">${F('Encantamento',`<select data-i="${i}" data-f="i" aria-label="Encantamento">${encOpts(L.i)}</select>`)}</div>`+
    F('Nível atual',`<select data-i="${i}" data-f="fr" aria-label="Nível atual">${Array.from({length:e.max},(_,k)=>`<option value="${k}"${k==L.fr?' selected':''}>${k?rom(k):'Nenhum'}</option>`).join('')}</select>`)+
    F('Nível desejado',`<select data-i="${i}" data-f="to" aria-label="Nível desejado">${Array.from({length:e.max-L.fr},(_,j)=>L.fr+1+j).map(k=>`<option value="${k}"${k==L.to?' selected':''}>${rom(k)}</option>`).join('')}</select>`)}
+ else if(L.k==='combo')body=`<div class="it">${F('Combo',`<select data-i="${i}" data-f="i" aria-label="Combo">${cfg.combos.map((u,k)=>`<option value="${k}"${k==L.i?' selected':''}>${esc(u.n)}</option>`).join('')}</select>`)}</div>`;
  else if(L.k==='rm')body=`<div class="it">${F('Maldição a retirar',`<select data-i="${i}" data-f="i" aria-label="Maldição a retirar">${cfg.ench.map((e,k)=>isCurse(e)?`<option value="${k}"${k==L.i?' selected':''}>${esc(nm(e))}</option>`:'').join('')}</select>`)}</div>`;
  else body=`<div class="it">${F('Serviço',`<select data-i="${i}" data-f="i" aria-label="Serviço">${cfg.svcs.map((u,k)=>`<option value="${k}"${k==L.i?' selected':''}>${esc(u.n)}</option>`).join('')}</select>`)}</div>`;
- return`<div class="line${L.k!=='enc'?' one':''}"><div class="lt">${i+1}. ${L.k==='enc'?(isCurse(cfg.ench[L.i])?'Pôr maldição':'Encantamento'):L.k==='rm'?'Retirar maldição':'Serviço'}</div>${body}<div class="lf">${F(L.k==='enc'?'Itens':'Qtd',`<input type="number" min="1" value="${L.n}" data-i="${i}" data-f="n" aria-label="Quantidade">`)}<div class="pr"><span class="pl">Preço</span><span id="pr${i}">${esc(pt(calc(L).b))}</span></div><button class="x" data-del="${i}" aria-label="Remover">×</button></div><div class="det" id="dt${i}">${detHtml(L)}</div></div>`;
+ return`<div class="line${L.k!=='enc'?' one':''}"><div class="lt">${i+1}. ${L.k==='enc'?(isCurse(cfg.ench[L.i])?'Pôr maldição':'Encantamento'):L.k==='rm'?'Retirar maldição':L.k==='combo'?'Combo':'Serviço'}</div>${body}<div class="lf">${F(L.k==='enc'?'Itens':'Qtd',`<input type="number" min="1" value="${L.n}" data-i="${i}" data-f="n" aria-label="Quantidade">`)}<div class="pr"><span class="pl">Preço</span><span id="pr${i}">${esc(pt(calc(L).b))}</span></div><button class="x" data-del="${i}" aria-label="Remover">×</button></div><div class="det" id="dt${i}">${detHtml(L)}</div></div>`;
 }
-const fixOrderAll=()=>{order=order.filter(L=>L&&(L.k==='enc'?cfg.ench[L.i]:L.k==='rm'?cfg.ench[L.i]&&isCurse(cfg.ench[L.i]):L.k==='svc'?cfg.svcs[L.i]:0));
+const fixOrderAll=()=>{order=order.filter(L=>L&&(L.k==='enc'?cfg.ench[L.i]:L.k==='rm'?cfg.ench[L.i]&&isCurse(cfg.ench[L.i]):L.k==='svc'?cfg.svcs[L.i]:L.k==='combo'?cfg.combos[L.i]:0));
  order.forEach(L=>{if(L.k!=='enc')return;const m=cfg.ench[L.i].max;L.fr=Math.min(Math.max(0,L.fr|0),m-1);L.to=Math.min(Math.max(L.fr+1,L.to|0),m)})};
 const renderLines=()=>{$('#lines').innerHTML=order.length?order.map(lineHtml).join(''):'<div class="empty">Seu pedido está vazio. Escolha acima o que quer adicionar.</div>'};
 const prices=()=>order.forEach((L,i)=>{const e=document.getElementById('pr'+i),d=document.getElementById('dt'+i);if(e)e.textContent=pt(calc(L).b);if(d)d.innerHTML=detHtml(L)});
@@ -478,18 +492,20 @@ $('#lines').addEventListener('change',e=>{const t=e.target,i=t.dataset.i,f=t.dat
  refresh(f!=='n')});
 $('#lines').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!=null){order.splice(d,1);refresh(1)}});
 $('#addEnc').onclick=()=>{if(!cfg.ench.length)return toast('Nenhum encantamento cadastrado');order.push({k:'enc',i:0,fr:0,to:cfg.ench[0].max,n:1});refresh(1)};
+$('#addCb2').onclick=()=>{if(!cfg.combos.length)return toast('Nenhum combo cadastrado');order.push({k:'combo',i:0,n:1});refresh(1)};
 $('#addRm').onclick=()=>{const i=cfg.ench.findIndex(isCurse);if(i<0)return toast('Nenhuma maldição cadastrada');order.push({k:'rm',i,n:1});refresh(1)};
 $('#addSvc').onclick=()=>{if(!cfg.svcs.length)return toast('Nenhum serviço cadastrado');order.push({k:'svc',i:0,n:1});refresh(1)};
 $('#clear').onclick=()=>{order=[];xd=0;$('#xDisc').value='';store('ench-xd',0);refresh(1)};
 if(xd)$('#xDisc').value=xd;
 $('#xDisc').addEventListener('input',e=>{xd=Math.min(100,Math.max(0,num(e.target.value)));store('ench-xd',xd);result()});
-const lineName=L=>{if(L.k==='enc'){const e=cfg.ench[L.i];return`${nm(e)} (${L.fr?rom(L.fr):'Nenhum'} → ${rom(L.to)}, ${L.to-L.fr} ${L.to-L.fr>1?'níveis':'nível'})`}if(L.k==='rm')return'Retirar '+nm(cfg.ench[L.i]);return cfg.svcs[L.i]?.n||'?'};
+const lineName=L=>{if(L.k==='enc'){const e=cfg.ench[L.i];return`${nm(e)} (${L.fr?rom(L.fr):'Nenhum'} → ${rom(L.to)}, ${L.to-L.fr} ${L.to-L.fr>1?'níveis':'nível'})`}if(L.k==='rm')return'Retirar '+nm(cfg.ench[L.i]);if(L.k==='combo')return'Combo: '+(cfg.combos[L.i]?.n||'?');return cfg.svcs[L.i]?.n||'?'};
 $('#copyQuote').onclick=()=>{const{tot,sub}=result();
  const ls=order.map(L=>`${L.n}x ${lineName(L)}: ${pt(calc(L).b)}`);
  navigator.clipboard.writeText(ls.join('\n')+(xd>0?`\nDesconto: ${fmt(xd)}% (−${mix(sub-tot)})`:'')+`\nTotal: ${mix(tot)}`).then(()=>toast('Orçamento copiado'),()=>toast('Não foi possível copiar'))};
 
 /* ---------- Serviços ---------- */
-function renderSvc(){$('#svcMenu').innerHTML=cfg.svcs.length?'<tbody>'+cfg.svcs.map((u,i)=>`<tr><td>${esc(u.n)}${u.d?`<small class="hint" style="display:block;margin:0;font-weight:400">${esc(u.d)}</small>`:''}</td><td>${coins(u.v*cv[u.c])}</td><td class="act"><button class="btn ghost sm" data-sv="${i}">+ Pedido</button></td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="empty">Nenhum serviço cadastrado.</td></tr></tbody>'}
+function renderSvc(){$('#comboBox').hidden=!cfg.combos.length;$('#comboMenu').innerHTML='<tbody>'+cfg.combos.map((u,i)=>`<tr><td>${esc(u.n)}${u.d?`<small class="hint" style="display:block;margin:0;font-weight:400">${esc(u.d)}</small>`:''}</td><td>${coins(u.v*cv[u.c])}</td><td class="act"><button class="btn ghost sm" data-cb="${i}">+ Pedido</button></td></tr>`).join('')+'</tbody>';$('#svcMenu').innerHTML=cfg.svcs.length?'<tbody>'+cfg.svcs.map((u,i)=>`<tr><td>${esc(u.n)}${u.d?`<small class="hint" style="display:block;margin:0;font-weight:400">${esc(u.d)}</small>`:''}</td><td>${coins(u.v*cv[u.c])}</td><td class="act"><button class="btn ghost sm" data-sv="${i}">+ Pedido</button></td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="empty">Nenhum serviço cadastrado.</td></tr></tbody>'}
+$('#comboMenu').addEventListener('click',e=>{const i=e.target.dataset.cb;if(i==null)return;order.push({k:'combo',i:+i,n:1});refresh(1);toast('Combo adicionado ao pedido')});
 $('#svcMenu').addEventListener('click',e=>{const i=e.target.dataset.sv;if(i==null)return;order.push({k:'svc',i:+i,n:1});refresh(1);toast('Serviço adicionado ao pedido')});
 
 /* ---------- Tabela (só dono) ---------- */
@@ -506,8 +522,8 @@ function renderCfg(){
  $('#round').value=cfg.round;
  $('#lvT').innerHTML='<tr><th>Nível</th><th>Multiplicador</th></tr>'+cfg.lvMul.map((m,k)=>`<tr><td>${rom(k+1)}</td><td><input class="num" type="number" min="0" step="any" data-lv="${k}" value="${m}"></td></tr>`).join('');
  renderEnch();
- const fx=(a,arr,desc)=>'<thead><tr><th>'+(a==='buy'?'Insumo':'Serviço')+'</th>'+(desc?'<th>Descrição</th>':'')+'<th>Preço</th><th>Moeda</th><th></th></tr></thead><tbody>'+arr.map((u,i)=>`<tr>${td('Nome',inp(a,i,'n',u.n))}${desc?td('Descrição',inp(a,i,'d',u.d)):''}${td('Preço',inp(a,i,'v',u.v,'class="num" type="number" step="any" min="0"'))}${td('Moeda',`<select data-a="${a}" data-i="${i}" data-k="c">${cs(u.c)}</select>`)}<td>${del(a,i)}</td></tr>`).join('')+'</tbody>';
- $('#svcT').innerHTML=fx('svcs',cfg.svcs,1);$('#buys').innerHTML=fx('buy',cfg.buy,0);
+ const fx=(a,arr,desc)=>'<thead><tr><th>'+(a==='buy'?'Insumo':a==='combos'?'Combo':'Serviço')+'</th>'+(desc?'<th>Descrição</th>':'')+'<th>Preço</th><th>Moeda</th><th></th></tr></thead><tbody>'+arr.map((u,i)=>`<tr>${td('Nome',inp(a,i,'n',u.n))}${desc?td('Descrição',inp(a,i,'d',u.d)):''}${td('Preço',inp(a,i,'v',u.v,'class="num" type="number" step="any" min="0"'))}${td('Moeda',`<select data-a="${a}" data-i="${i}" data-k="c">${cs(u.c)}</select>`)}<td>${del(a,i)}</td></tr>`).join('')+'</tbody>';
+ $('#svcT').innerHTML=fx('svcs',cfg.svcs,1);$('#comboT').innerHTML=fx('combos',cfg.combos,1);$('#buys').innerHTML=fx('buy',cfg.buy,0);
 }
 const TXT=new Set(['n','g','d']);
 const tab=$('#v-tabela');
@@ -521,11 +537,12 @@ tab.addEventListener('input',e=>{if(!isOwner)return;const t=e.target;
  cfgChanged()});
 tab.addEventListener('change',e=>{const d=e.target.dataset;if(d.a==='ench'&&d.k==='max'){const n=cfg.lvMul.length;fixLv(cfg);if(cfg.lvMul.length!==n)renderCfg()}if(d.a==='ench'&&d.k==='g')renderEnch()});
 tab.addEventListener('click',e=>{const t=e.target;if(!t.dataset.rm||!isOwner)return;const a=t.dataset.rm,i=+t.dataset.i;cfg[a].splice(i,1);
- const kind=a==='ench'?'enc':a==='svcs'?'svc':null;
+ const kind=a==='ench'?'enc':a==='svcs'?'svc':a==='combos'?'combo':null;
  if(kind)order=order.filter(L=>{if(L.k!==kind)return true;if(L.i===i)return false;if(L.i>i)L.i--;return true});
  renderCfg();cfgChanged()});
 $('#addEn').onclick=()=>{$('#enSearch').value='';cfg.ench.push({n:'Novo encantamento',g:(cfg.ench[cfg.ench.length-1]||{}).g||'Outros',max:1,v:0,c:1});renderCfg();cfgChanged()};
 $('#addMiss').onclick=()=>{const add=MODPACK.filter(([id])=>!cfg.ench.some(e=>e.id===id));add.forEach(([id,n,g,max])=>cfg.ench.push({id,n,g,max,v:0,c:1}));fixLv(cfg);renderCfg();cfgChanged();toast(add.length+' encantamentos adicionados')};
+$('#addCb').onclick=()=>{cfg.combos.push({n:'Novo combo',d:'',v:0,c:0});renderCfg();cfgChanged()};
 $('#addSv').onclick=()=>{cfg.svcs.push({n:'Novo serviço',d:'',v:0,c:1});renderCfg();cfgChanged()};
 $('#addBuy').onclick=()=>{cfg.buy.push({n:'Novo insumo',v:0,c:0});renderCfg();cfgChanged()};
 $('#notes').addEventListener('input',e=>{if(!isOwner)return;cfg.notes=e.target.value;$('#notesView').textContent=cfg.notes;cfgChanged()});
@@ -538,7 +555,7 @@ let arm=0;$('#reset').onclick=e=>{const b=e.target;if(!arm){arm=1;b.textContent=
 function renderRules(){
  const conv=cfg.coinN.slice(1).map((n,i)=>`1 ${esc(n)} = ${fmt(cfg.rates[i])} ${esc(cfg.coinN[i])}`).join(' · ');
  const muls=cfg.lvMul.some(m=>m!==1)?`<li>Multiplicador por nível: ${cfg.lvMul.map((m,k)=>`${rom(k+1)} ×${fmt(m)}`).join(', ')}.</li>`:'';
- $('#rulesList').innerHTML=`<li>Encantar é feito um nível por vez: ${nameLang==='en'?'Sharpness':'Afiação'} V = 5 encantamentos (I, II, III, IV e V).</li><li>O preço de cada nível é o preço por nível do encantamento${cfg.lvMul.some(m=>m!==1)?' × o multiplicador do nível':''}. Do zero até o nível escolhido, somam-se todos os níveis.</li>${muls}<li>Se o item já tem o encantamento, ou se você traz o livro, o nível que você já tem conta como nível atual: paga só os níveis que faltam.</li><li>Cada encantamento só vai nos itens que o aceitam (veja no <b>i</b> da aba Encantamentos). Encantamentos marcados “Não junta com” não ficam no mesmo item.</li><li>Maldições: o encantador pode <b>pôr</b> uma maldição no item (preço por nível, como qualquer encantamento) ou <b>retirar</b> uma maldição que o item já tem (preço fixo de cada maldição, na aba Encantamentos → Maldição).</li><li>Remendo no Noveris não conserta com XP: ele carrega um bônus (veja no <b>i</b> do Remendo).</li><li>Serviços (separar ou fundir livros, atenuar o brilho) têm preço fixo por vez.</li><li>“${TBD}” = o preço ainda não foi definido pelo encantador.</li><li>${conv}.</li>`;
+ $('#rulesList').innerHTML=`<li>Encantar é feito um nível por vez: ${nameLang==='en'?'Sharpness':'Afiação'} V = 5 encantamentos (I, II, III, IV e V).</li><li>O preço de cada nível é o preço por nível do encantamento${cfg.lvMul.some(m=>m!==1)?' × o multiplicador do nível':''}. Do zero até o nível escolhido, somam-se todos os níveis.</li>${muls}<li>Se o item já tem o encantamento, ou se você traz o livro, o nível que você já tem conta como nível atual: paga só os níveis que faltam.</li><li>Cada encantamento só vai nos itens que o aceitam (veja no <b>i</b> da aba Encantamentos). Encantamentos marcados “Não junta com” não ficam no mesmo item.</li><li>Maldições: o encantador pode <b>pôr</b> uma maldição no item (preço por nível, como qualquer encantamento) ou <b>retirar</b> uma maldição que o item já tem (preço fixo de cada maldição, na aba Encantamentos → Maldição).</li><li>Remendo no Noveris não conserta com XP: ele carrega um bônus (veja no <b>i</b> do Remendo).</li><li>Combos são pacotes com preço fechado (veja na aba Serviços ou em Fazer pedido → + Combo).</li><li>Serviços (separar ou fundir livros, atenuar o brilho) têm preço fixo por vez.</li><li>“${TBD}” = o preço ainda não foi definido pelo encantador.</li><li>${conv}.</li>`;
  $('#notesView').textContent=cfg.notes||'Nenhuma regra extra.';
  if(document.activeElement!==$('#notes'))$('#notes').value=cfg.notes;
 }
