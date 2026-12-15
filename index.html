@@ -156,6 +156,9 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 .empty{padding:36px 0;text-align:center;color:var(--mut)}
 .notes{white-space:pre-wrap}
 .share{background:#2a2350;border:1px solid #4a3f86;border-radius:14px;padding:14px 18px;margin-bottom:20px}
+.foot{padding:8px max(5vw,16px) 28px;text-align:center}
+.linkbtn{background:none;border:0;color:var(--mut);font-size:14px;font-weight:600;cursor:pointer;padding:10px 14px;min-height:44px;border-radius:999px;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--em2);background:var(--soft)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--band2);color:#fff;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 8px 24px rgb(0 0 0/.4)}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}header h1{animation:none;background-position:0 0}}
@@ -303,6 +306,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
  </div>
 </section>
 </div></main>
+<footer class="foot"><div class="wrap"><button class="linkbtn" id="donoLink">Entrar no modo dono</button></div></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -604,7 +608,7 @@ async function dono(acao,extra){
  let d={};try{d=await r.json()}catch(e){}
  if(!r.ok)throw{status:r.status,erro:d.erro,gh:d.status};return d}
 const donoErr=e=>e.status===401?'Senha errada.':e.status===503?'O site ainda não está configurado: falta a senha ou a chave nas configurações da Vercel.':e.erro==='github'?(e.gh===401?'A chave do GitHub guardada na Vercel expirou ou é inválida.':(e.gh===403||e.gh===404)?'A chave do GitHub guardada na Vercel não tem permissão de escrita neste repositório.':'O GitHub não respondeu. Tente de novo.'):'Não foi possível falar com o site. Tente de novo.';
-function enterOwner(){isOwner=true;views=['cardapio','pedido','servicos','compra','comissao','tabela','regras'];
+function enterOwner(){isOwner=true;$('#donoLink').hidden=true;views=['cardapio','pedido','servicos','compra','comissao','tabela','regras'];
  $('#pubBox').hidden=false;$('#ownerLogin').hidden=true;$('#notes').hidden=false;$('#notesView').hidden=true;
  const dr=load('ench-draft',null);if(dr){cfg=sanitize(dr);pending=1;renderAllViews();setPub('Rascunho não publicado recuperado.','warn')}
  show('tabela')}
@@ -615,7 +619,8 @@ else if(location.hash==='#dono'||EMBED.dono){$('#ownerLogin').hidden=false;$('#g
 const entrar=async()=>{const t=$('#ghTok').value;if(!t)return;$('#ghMsg').textContent='Verificando…';$('#ghIn').disabled=true;senha=t;
  try{await dono('entrar');store('ench-senha',t);$('#ghTok').value='';$('#ghMsg').textContent='';enterOwner()}catch(e){senha='';$('#ghMsg').textContent=donoErr(e)}$('#ghIn').disabled=false};
 $('#ghIn').onclick=entrar;$('#ghTok').addEventListener('keydown',e=>{if(e.key==='Enter')entrar()});
-$('#ghOut').onclick=()=>{store('ench-senha','');senha='';isOwner=false;location.hash='';location.reload()};
+$('#ghOut').onclick=()=>{store('ench-senha','');senha='';isOwner=false;location.hash='dono';location.reload()};
+$('#donoLink').onclick=()=>{show('cardapio');$('#ownerLogin').hidden=false;window.scrollTo({top:0,behavior:'smooth'});$('#ghTok').focus({preventScroll:true})};
 $('#pubBtn').onclick=async()=>{const b=$('#pubBtn');b.disabled=true;setPub('Publicando…');
  try{await dono('publicar',{cfg});pending=0;store('ench-draft',null);setPub('Publicado! Os clientes veem em 1 a 10 minutos.','on')}
  catch(e){setPub(donoErr(e),'warn');if(e.status===401){store('ench-senha','')}}b.disabled=false};
