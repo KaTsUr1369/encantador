@@ -18,56 +18,56 @@
    "n": "Afiação",
    "g": "Arma",
    "max": 5,
-   "v": 0,
-   "c": 1
+   "v": 275,
+   "c": 0
   },
   {
    "id": "minecraft:fire_aspect",
    "n": "Aspecto Flamejante",
    "g": "Arma",
    "max": 2,
-   "v": 0,
-   "c": 1
+   "v": 55,
+   "c": 0
   },
   {
    "id": "minecraft:smite",
    "n": "Julgamento",
    "g": "Arma",
    "max": 5,
-   "v": 0,
-   "c": 1
-  },
-  {
-   "id": "minecraft:sweeping_edge",
-   "n": "Lâmina Afiada",
-   "g": "Arma",
-   "max": 3,
-   "v": 0,
-   "c": 1
-  },
-  {
-   "id": "minecraft:looting",
-   "n": "Pilhagem",
-   "g": "Arma",
-   "max": 3,
-   "v": 0,
-   "c": 1
+   "v": 55,
+   "c": 0
   },
   {
    "id": "minecraft:knockback",
    "n": "Repulsão",
    "g": "Arma",
    "max": 2,
-   "v": 0,
-   "c": 1
+   "v": 35,
+   "c": 0
   },
   {
    "id": "minecraft:bane_of_arthropods",
    "n": "Ruína dos Artrópodes",
    "g": "Arma",
    "max": 5,
-   "v": 0,
-   "c": 1
+   "v": 50,
+   "c": 0
+  },
+  {
+   "id": "minecraft:looting",
+   "n": "Saque",
+   "g": "Arma",
+   "max": 3,
+   "v": 45,
+   "c": 0
+  },
+  {
+   "id": "minecraft:sweeping_edge",
+   "n": "Varredura",
+   "g": "Arma",
+   "max": 3,
+   "v": 65,
+   "c": 0
   },
   {
    "id": "dungeons_arise:discharge",
@@ -75,7 +75,7 @@
    "g": "Arma",
    "max": 3,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "dungeons_arise:ensnaring",
@@ -83,7 +83,7 @@
    "g": "Arma",
    "max": 4,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "darkerdepths:swift_strike",
@@ -91,7 +91,7 @@
    "g": "Arma",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "darkerdepths:quick_dash",
@@ -99,7 +99,7 @@
    "g": "Arma",
    "max": 3,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "nova_structures:illagers_bane",
@@ -107,7 +107,7 @@
    "g": "Arma",
    "max": 5,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "nova_structures:wither_coated",
@@ -115,103 +115,103 @@
    "g": "Arma",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:aqua_affinity",
    "n": "Afinidade Aquática",
    "g": "Armadura",
    "max": 1,
-   "v": 0,
-   "c": 1
-  },
-  {
-   "id": "minecraft:swift_sneak",
-   "n": "Agachamento Ágil",
-   "g": "Armadura",
-   "max": 3,
-   "v": 0,
-   "c": 1
+   "v": 40,
+   "c": 0
   },
   {
    "id": "minecraft:thorns",
    "n": "Espinhos",
    "g": "Armadura",
    "max": 3,
-   "v": 0,
-   "c": 1
+   "v": 60,
+   "c": 0
+  },
+  {
+   "id": "minecraft:swift_sneak",
+   "n": "Furtividade Veloz",
+   "g": "Armadura",
+   "max": 3,
+   "v": 75,
+   "c": 0
   },
   {
    "id": "minecraft:frost_walker",
    "n": "Passos Gelados",
    "g": "Armadura",
    "max": 2,
-   "v": 0,
-   "c": 1
+   "v": 55,
+   "c": 0
   },
   {
    "id": "minecraft:depth_strider",
    "n": "Passos Profundos",
    "g": "Armadura",
    "max": 3,
-   "v": 0,
-   "c": 1
+   "v": 60,
+   "c": 0
   },
   {
    "id": "minecraft:feather_falling",
    "n": "Peso-Pena",
    "g": "Armadura",
    "max": 4,
-   "v": 0,
-   "c": 1
+   "v": 65,
+   "c": 0
   },
   {
    "id": "minecraft:protection",
    "n": "Proteção",
    "g": "Armadura",
    "max": 4,
-   "v": 0,
-   "c": 1
+   "v": 89,
+   "c": 0
   },
   {
    "id": "minecraft:blast_protection",
    "n": "Proteção contra Explosões",
    "g": "Armadura",
    "max": 4,
-   "v": 0,
-   "c": 1
+   "v": 55,
+   "c": 0
   },
   {
    "id": "minecraft:fire_protection",
    "n": "Proteção contra Fogo",
    "g": "Armadura",
    "max": 4,
-   "v": 0,
-   "c": 1
+   "v": 55,
+   "c": 0
   },
   {
    "id": "minecraft:projectile_protection",
    "n": "Proteção contra Projéteis",
    "g": "Armadura",
    "max": 4,
-   "v": 0,
-   "c": 1
+   "v": 50,
+   "c": 0
   },
   {
    "id": "minecraft:respiration",
    "n": "Respiração",
    "g": "Armadura",
    "max": 3,
-   "v": 0,
-   "c": 1
+   "v": 45,
+   "c": 0
   },
   {
    "id": "minecraft:soul_speed",
    "n": "Velocidade das Almas",
    "g": "Armadura",
    "max": 3,
-   "v": 0,
-   "c": 1
+   "v": 70,
+   "c": 0
   },
   {
    "id": "nova_structures:traveler",
@@ -219,15 +219,7 @@
    "g": "Armadura",
    "max": 3,
    "v": 0,
-   "c": 1
-  },
-  {
-   "id": "passablefoliage:leaf_walker",
-   "n": "Andarilho da Folha",
-   "g": "Armadura",
-   "max": 1,
-   "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "nova_structures:antidote",
@@ -235,7 +227,7 @@
    "g": "Armadura",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "nova_structures:wax_wings",
@@ -243,7 +235,7 @@
    "g": "Armadura",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "nova_structures:outreach",
@@ -251,7 +243,7 @@
    "g": "Armadura",
    "max": 4,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "dungeons_arise:purification",
@@ -259,7 +251,7 @@
    "g": "Armadura",
    "max": 3,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "buddycards:rapid_recovery",
@@ -267,23 +259,23 @@
    "g": "Armadura",
    "max": 2,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:efficiency",
    "n": "Eficiência",
    "g": "Ferramenta",
    "max": 5,
-   "v": 0,
-   "c": 1
+   "v": 28,
+   "c": 0
   },
   {
    "id": "minecraft:fortune",
    "n": "Fortuna",
    "g": "Ferramenta",
    "max": 3,
-   "v": 0,
-   "c": 1
+   "v": 45,
+   "c": 0
   },
   {
    "id": "minecraft:silk_touch",
@@ -291,7 +283,15 @@
    "g": "Ferramenta",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0
+  },
+  {
+   "id": "kaleidoscope_cookery:sweep",
+   "n": "Colheita Ampla",
+   "g": "Ferramenta",
+   "max": 3,
+   "v": 0,
+   "c": 0
   },
   {
    "id": "kaleidoscope_cookery:quick_knife",
@@ -299,47 +299,39 @@
    "g": "Ferramenta",
    "max": 2,
    "v": 0,
-   "c": 1
-  },
-  {
-   "id": "kaleidoscope_cookery:sweep",
-   "n": "Varredura",
-   "g": "Ferramenta",
-   "max": 3,
-   "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:flame",
    "n": "Chama",
    "g": "Arco",
    "max": 1,
-   "v": 0,
-   "c": 1
+   "v": 75,
+   "c": 0
   },
   {
    "id": "minecraft:power",
    "n": "Força",
    "g": "Arco",
    "max": 5,
-   "v": 0,
-   "c": 1
+   "v": 58,
+   "c": 0
   },
   {
    "id": "minecraft:punch",
    "n": "Impacto",
    "g": "Arco",
    "max": 2,
-   "v": 0,
-   "c": 1
+   "v": 35,
+   "c": 0
   },
   {
    "id": "minecraft:infinity",
    "n": "Infinidade",
    "g": "Arco",
    "max": 1,
-   "v": 0,
-   "c": 1
+   "v": 540,
+   "c": 0
   },
   {
    "id": "nova_structures:piercing",
@@ -347,7 +339,7 @@
    "g": "Arco",
    "max": 4,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "nova_structures:multishot",
@@ -355,31 +347,31 @@
    "g": "Arco",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0
+  },
+  {
+   "id": "minecraft:multishot",
+   "n": "Disparo Múltiplo",
+   "g": "Besta",
+   "max": 1,
+   "v": 55,
+   "c": 0
   },
   {
    "id": "minecraft:piercing",
    "n": "Perfuração",
    "g": "Besta",
    "max": 4,
-   "v": 0,
-   "c": 1
-  },
-  {
-   "id": "minecraft:multishot",
-   "n": "Rajada",
-   "g": "Besta",
-   "max": 1,
-   "v": 0,
-   "c": 1
+   "v": 45,
+   "c": 0
   },
   {
    "id": "minecraft:quick_charge",
    "n": "Recarga Rápida",
    "g": "Besta",
    "max": 3,
-   "v": 0,
-   "c": 1
+   "v": 60,
+   "c": 0
   },
   {
    "id": "nova_structures:gravity",
@@ -387,7 +379,7 @@
    "g": "Besta",
    "max": 3,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "nova_structures:power",
@@ -395,7 +387,7 @@
    "g": "Besta",
    "max": 5,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "nova_structures:ghasted",
@@ -403,7 +395,7 @@
    "g": "Besta",
    "max": 3,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "dungeons_arise:voltaic_shot",
@@ -411,7 +403,7 @@
    "g": "Besta",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:channeling",
@@ -419,7 +411,7 @@
    "g": "Tridente",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:riptide",
@@ -427,7 +419,7 @@
    "g": "Tridente",
    "max": 3,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:impaling",
@@ -435,7 +427,7 @@
    "g": "Tridente",
    "max": 5,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:loyalty",
@@ -443,31 +435,31 @@
    "g": "Tridente",
    "max": 3,
    "v": 0,
-   "c": 1
-  },
-  {
-   "id": "minecraft:breach",
-   "n": "Brecha",
-   "g": "Maça",
-   "max": 4,
-   "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:density",
    "n": "Densidade",
    "g": "Maça",
    "max": 5,
-   "v": 0,
-   "c": 1
+   "v": 85,
+   "c": 0
   },
   {
    "id": "minecraft:wind_burst",
-   "n": "Rajada de Vento",
+   "n": "Investida",
    "g": "Maça",
    "max": 3,
-   "v": 0,
-   "c": 1
+   "v": 75,
+   "c": 0
+  },
+  {
+   "id": "minecraft:breach",
+   "n": "Ruptura",
+   "g": "Maça",
+   "max": 4,
+   "v": 85,
+   "c": 0
   },
   {
    "id": "minecraft:lure",
@@ -475,7 +467,7 @@
    "g": "Pesca",
    "max": 3,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:luck_of_the_sea",
@@ -483,23 +475,23 @@
    "g": "Pesca",
    "max": 3,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:unbreaking",
    "n": "Inquebrável",
    "g": "Qualquer item",
    "max": 3,
-   "v": 0,
-   "c": 1
+   "v": 28,
+   "c": 0
   },
   {
    "id": "minecraft:mending",
    "n": "Remendo",
    "g": "Qualquer item",
    "max": 1,
-   "v": 0,
-   "c": 1
+   "v": 100,
+   "c": 0
   },
   {
    "id": "nova_structures:photosynthesis",
@@ -507,7 +499,7 @@
    "g": "Qualquer item",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "spell_power:haste",
@@ -515,7 +507,7 @@
    "g": "Magia",
    "max": 5,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "spell_power:soulfrost",
@@ -523,7 +515,7 @@
    "g": "Magia",
    "max": 5,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "spell_power:critical_damage",
@@ -531,7 +523,7 @@
    "g": "Magia",
    "max": 5,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "spell_power:energize",
@@ -539,7 +531,7 @@
    "g": "Magia",
    "max": 5,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "spell_power:sunfire",
@@ -547,7 +539,7 @@
    "g": "Magia",
    "max": 5,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "spell_engine:spell_infinity",
@@ -555,7 +547,7 @@
    "g": "Magia",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "spell_power:spell_power",
@@ -563,7 +555,7 @@
    "g": "Magia",
    "max": 5,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "spell_power:magic_protection",
@@ -571,7 +563,7 @@
    "g": "Magia",
    "max": 4,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "spell_power:critical_chance",
@@ -579,7 +571,7 @@
    "g": "Magia",
    "max": 5,
    "v": 0,
-   "c": 1
+   "c": 0
   },
   {
    "id": "minecraft:vanishing_curse",
@@ -587,7 +579,8 @@
    "g": "Maldição",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0,
+   "rm": 500
   },
   {
    "id": "minecraft:binding_curse",
@@ -595,7 +588,17 @@
    "g": "Maldição",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0,
+   "rm": 400
+  },
+  {
+   "id": "passablefoliage:leaf_walker",
+   "n": "Andarilho da Folha",
+   "g": "Maldição",
+   "max": 1,
+   "v": 0,
+   "c": 0,
+   "rm": 145
   },
   {
    "id": "nova_structures:conductivity_curse",
@@ -603,7 +606,8 @@
    "g": "Maldição",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0,
+   "rm": 200
   },
   {
    "id": "dungeons_arise:lolths_curse",
@@ -611,7 +615,8 @@
    "g": "Maldição",
    "max": 1,
    "v": 0,
-   "c": 1
+   "c": 0,
+   "rm": 300
   },
   {
    "id": "buddycards:extra_page",
@@ -619,7 +624,7 @@
    "g": "Outros",
    "max": 7,
    "v": 0,
-   "c": 1
+   "c": 0
   }
  ],
  "lvMul": [
@@ -643,10 +648,16 @@
    "c": 1
   },
   {
-   "n": "Purificar (tirar maldição)",
-   "d": "Purify, por maldição",
-   "v": 0,
-   "c": 1
+   "n": "Retirar outra maldição",
+   "d": "Para maldições sem preço próprio",
+   "v": 145,
+   "c": 0
+  },
+  {
+   "n": "Pacote Inquebrável III: armadura completa + espada",
+   "d": "5 itens com Inquebrável III",
+   "v": 300,
+   "c": 0
   },
   {
    "n": "Atenuar o brilho do encantamento",
