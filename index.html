@@ -170,7 +170,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 <body>
 <header class="band"><div class="wrap">
 <h1>Preço de Venda de Encantamento</h1>
-<p class="steps-guide"><span>Veja os preços no <b>Cardápio</b> e toque em <b>i</b> para ver o que cada encantamento faz.</span><span>Some tudo em <b>Fazer pedido</b>. Pôr ou retirar maldição fica em <b>Maldição</b>; livros e brilho, em <b>Serviços</b>.</span></p>
+<p class="steps-guide"><span>Veja os preços em <b>Encantamentos</b> e toque em <b>i</b> para ver o que cada encantamento faz.</span><span>Some tudo em <b>Fazer pedido</b>. Pôr ou retirar maldição fica em <b>Maldição</b>; livros e brilho, em <b>Serviços</b>.</span></p>
 <div class="status"><i class="dot" id="dot"></i><span id="stTxt">Carregando preços…</span></div>
 <nav role="tablist" id="nav"></nav>
 </div></header>
@@ -405,8 +405,8 @@ function renderMenu(){
  const q=norm($('#mSearch').value.trim());
  $('#legend').innerHTML=`<h2 class="lgh">Valor das moedas</h2><div class="rates">`+cfg.coinN.slice(1).map((n,i)=>`<div class="rt"><div class="rtc"><b>${fmt(cfg.rates[i])}</b>${cimg(i)}<span class="eqs">=</span><b>1</b>${cimg(i+1)}</div><small>${fmt(cfg.rates[i])} ${esc(cfg.coinN[i])} = 1 ${esc(n)}</small></div>`).join('')+
   `</div><p class="lgn">Cada nível é <b>um encantamento</b>: ${nameLang==='en'?'Sharpness':'Afiação'} V = 5 encantamentos. Se o item já tem o encantamento, você paga <b>só os níveis que faltam</b>.</p>`;
- const cs=cats();if(selG!=='Todos'&&selG!=='Serviços'&&!cs.includes(selG))selG='Todos';
- $('#catPick').innerHTML=['Todos',...cs,'Serviços'].map(g=>`<button data-g="${esc(g)}" aria-pressed="${!q&&g===selG}">${g!=='Todos'&&g!=='Serviços'?`<i class="chip" style="--c:${gcol(g)}"></i>`:''}${esc(g)}</button>`).join('');
+ const cs=cats();if(selG!=='Todos'&&!cs.includes(selG))selG='Todos';
+ $('#catPick').innerHTML=['Todos',...cs].map(g=>`<button data-g="${esc(g)}" aria-pressed="${!q&&g===selG}">${g!=='Todos'?`<i class="chip" style="--c:${gcol(g)}"></i>`:''}${esc(g)}</button>`).join('');
  const gs={},hits={};
  cfg.ench.forEach((e,i)=>{const g=grpOf(e),x=infoOf(e);
   if(q){const byName=norm(e.n+' '+g+' '+(x?x.en+' '+x.a:'')).includes(q);let it=[];
@@ -418,8 +418,6 @@ function renderMenu(){
   return`<h2 class="mcat"><i class="chip" style="--c:${gcol(g)}"></i>${esc(g)}</h2><div class="menu"><article class="card"><p class="unit">${cu?'O encantador pode <b>pôr</b> uma maldição no item (coluna do nível) ou <b>retirar</b> uma que o item já tem (coluna Retirar).':'Preço para encantar do zero até o nível.'} Toque em <b>i</b> para ver o que faz e os itens que aceitam.</p><div class="scroll"><table class="mt-tab"><thead><tr><th>${cu?'Maldição':'Encantamento'}</th>${lv.map(k=>`<th>${cu?'Pôr ':''}${rom(k)}</th>`).join('')}<th></th>${cu?'<th>Retirar</th><th></th>':''}</tr></thead><tbody>${ids.map(i=>{const e=cfg.ench[i],x=infoOf(e),op=open.has(i);
    return`<tr><td><div class="en">${x?`<button class="ib" data-inf="${i}" aria-expanded="${op}" aria-label="O que faz ${esc(nm(e))}">i</button>`:''}<span>${esc(nm(e))}${tagHtml(x)}${nameLang==='pt'&&enOf(e)&&enOf(e)!==e.n?`<small>${esc(enOf(e))}</small>`:''}${hits[i]?`<span class="hitm">Aceita: ${esc(hits[i].join(', '))}</span>`:''}</span></div></td>${lv.map(k=>k<=e.max?`<td>${coins(encCost(e,0,k))}</td>`:'<td class="na">—</td>').join('')}<td class="act"><button class="btn ghost sm" data-add="${i}">${cu?'+ Pôr':'+ Pedido'}</button></td>${cu?`<td>${coins(e.rm?e.rm*cv[e.c]:0)}</td><td class="act"><button class="btn ghost sm" data-rmv="${i}">+ Retirar</button></td>`:''}</tr>`+(op&&x?infoHtml(x,cols):'')}).join('')}</tbody></table></div></article></div>`};
  let h=Object.entries(gs).map(([g,ids])=>card(g,ids)).join('');
- if(!q&&(selG==='Serviços'||selG==='Todos')&&cfg.svcs.length||q&&cfg.svcs.some(u=>norm(u.n).includes(q)))
-  h+=`<h2 class="mcat">Serviços</h2><div class="menu"><article class="card"><table class="mt-tab"><tbody>${cfg.svcs.filter(u=>!q||norm(u.n).includes(q)).map(u=>`<tr><td>${esc(u.n)}${u.d?`<small class="hint" style="display:block;margin:0;font-weight:400">${esc(u.d)}</small>`:''}</td><td>${coins(u.v*cv[u.c])}</td></tr>`).join('')}</tbody></table></article></div>`;
  $('#menu').innerHTML=h||'<div class="empty">Nada encontrado.</div>';
 }
 $('#catPick').addEventListener('click',e=>{const g=e.target.closest('button')?.dataset.g;if(g==null)return;selG=g;store('ench-selg',g);$('#mSearch').value='';renderMenu()});
@@ -534,7 +532,7 @@ let arm=0;$('#reset').onclick=e=>{const b=e.target;if(!arm){arm=1;b.textContent=
 function renderRules(){
  const conv=cfg.coinN.slice(1).map((n,i)=>`1 ${esc(n)} = ${fmt(cfg.rates[i])} ${esc(cfg.coinN[i])}`).join(' · ');
  const muls=cfg.lvMul.some(m=>m!==1)?`<li>Multiplicador por nível: ${cfg.lvMul.map((m,k)=>`${rom(k+1)} ×${fmt(m)}`).join(', ')}.</li>`:'';
- $('#rulesList').innerHTML=`<li>Encantar é feito um nível por vez: ${nameLang==='en'?'Sharpness':'Afiação'} V = 5 encantamentos (I, II, III, IV e V).</li><li>O preço de cada nível é o preço por nível do encantamento${cfg.lvMul.some(m=>m!==1)?' × o multiplicador do nível':''}. Do zero até o nível escolhido, somam-se todos os níveis.</li>${muls}<li>Se o item já tem o encantamento, ou se você traz o livro, o nível que você já tem conta como nível atual: paga só os níveis que faltam.</li><li>Cada encantamento só vai nos itens que o aceitam (veja no <b>i</b> do Cardápio). Encantamentos marcados “Não junta com” não ficam no mesmo item.</li><li>Maldições: o encantador pode <b>pôr</b> uma maldição no item (preço por nível, como qualquer encantamento) ou <b>retirar</b> uma maldição que o item já tem (preço fixo de cada maldição, na aba Cardápio → Maldição).</li><li>Remendo no Noveris não conserta com XP: ele carrega um bônus (veja no <b>i</b> do Remendo).</li><li>Serviços (separar ou fundir livros, atenuar o brilho) têm preço fixo por vez.</li><li>“${TBD}” = o preço ainda não foi definido pelo encantador.</li><li>${conv}.</li>`;
+ $('#rulesList').innerHTML=`<li>Encantar é feito um nível por vez: ${nameLang==='en'?'Sharpness':'Afiação'} V = 5 encantamentos (I, II, III, IV e V).</li><li>O preço de cada nível é o preço por nível do encantamento${cfg.lvMul.some(m=>m!==1)?' × o multiplicador do nível':''}. Do zero até o nível escolhido, somam-se todos os níveis.</li>${muls}<li>Se o item já tem o encantamento, ou se você traz o livro, o nível que você já tem conta como nível atual: paga só os níveis que faltam.</li><li>Cada encantamento só vai nos itens que o aceitam (veja no <b>i</b> da aba Encantamentos). Encantamentos marcados “Não junta com” não ficam no mesmo item.</li><li>Maldições: o encantador pode <b>pôr</b> uma maldição no item (preço por nível, como qualquer encantamento) ou <b>retirar</b> uma maldição que o item já tem (preço fixo de cada maldição, na aba Encantamentos → Maldição).</li><li>Remendo no Noveris não conserta com XP: ele carrega um bônus (veja no <b>i</b> do Remendo).</li><li>Serviços (separar ou fundir livros, atenuar o brilho) têm preço fixo por vez.</li><li>“${TBD}” = o preço ainda não foi definido pelo encantador.</li><li>${conv}.</li>`;
  $('#notesView').textContent=cfg.notes||'Nenhuma regra extra.';
  if(document.activeElement!==$('#notes'))$('#notes').value=cfg.notes;
 }
@@ -565,7 +563,7 @@ $('#buyClr').onclick=()=>{buyQ=[];$('#buyTab').innerHTML='';renderBuy()};
 
 /* ---------- Abas ---------- */
 const SH=['#comissao','#compra'];const staff=SH.includes(location.hash)||!!load('ench-staff',0);if(SH.includes(location.hash))store('ench-staff',1);
-const NAMES={cardapio:'Cardápio',pedido:'Fazer pedido',servicos:'Serviços',compra:'Preço de compra',comissao:'Comissão',tabela:'Tabela de preços',regras:'Regras'};
+const NAMES={cardapio:'Encantamentos',pedido:'Fazer pedido',servicos:'Serviços',compra:'Preço de compra',comissao:'Comissão',tabela:'Tabela de preços',regras:'Regras'};
 let views=['cardapio','pedido','servicos','compra','regras'].concat(staff?['comissao']:[]),cur='cardapio';
 function buildNav(){$('#nav').innerHTML=views.map(v=>`<button role="tab" data-t="${v}" aria-selected="${v===cur}">${NAMES[v]}</button>`).join('')}
 function show(t){if(!views.includes(t))t='cardapio';cur=t;buildNav();Object.keys(NAMES).forEach(v=>$('#v-'+v).hidden=v!==t);
