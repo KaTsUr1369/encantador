@@ -179,8 +179,8 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 <main class="band"><div class="wrap">
 <section id="v-cardapio">
  <div class="card" id="ownerLogin" hidden style="margin-bottom:20px;max-width:640px"><h2>Modo dono</h2>
-  <p class="hint">Cole a sua chave de acesso do GitHub (token com permissão de escrita só no repositório deste site). Ela fica salva só neste navegador.</p>
-  <input type="password" id="ghTok" placeholder="github_pat_…" autocomplete="off" aria-label="Chave de acesso do GitHub">
+  <p class="hint">Digite a senha do dono deste site. Ela fica salva só neste navegador.</p>
+  <input type="password" id="ghTok" placeholder="Senha do dono" autocomplete="current-password" aria-label="Senha do dono">
   <div class="row"><button class="btn" id="ghIn">Entrar</button><span class="hint" id="ghMsg"></span></div>
  </div>
  <div class="legend" id="legend"></div>
@@ -307,7 +307,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 
 <script>
 {
-const EMBED=/*EMBED*/{"cfg":null,"remote":"precos.json","info":"encantamentos.json","gh":{"owner":"KaTsUr1369","repo":"encantador","path":"precos.json"}};
+const EMBED=/*EMBED*/{"cfg":null,"remote":"precos.json","info":"encantamentos.json","gh":null};
 /* lista do modpack: [id, nome, categoria, nível máx., nome em inglês] */
 const MODPACK=[["minecraft:sharpness","Afiação","Arma",5,"Sharpness"],["minecraft:fire_aspect","Aspecto Flamejante","Arma",2,"Fire Aspect"],["minecraft:smite","Julgamento","Arma",5,"Smite"],["minecraft:knockback","Repulsão","Arma",2,"Knockback"],["minecraft:bane_of_arthropods","Ruína dos Artrópodes","Arma",5,"Bane of Arthropods"],["minecraft:looting","Saque","Arma",3,"Looting"],["minecraft:sweeping_edge","Varredura","Arma",3,"Sweeping Edge"],["dungeons_arise:discharge","Descarga","Arma",3,"Discharge"],["dungeons_arise:ensnaring","Enlaçar","Arma",4,"Ensnaring"],["darkerdepths:swift_strike","Golpe Veloz","Arma",1,"Swift Strike"],["darkerdepths:quick_dash","Investida Rápida","Arma",3,"Quick Dash"],["nova_structures:illagers_bane","Perdição de Illager","Arma",5,"Illagers Bane"],["nova_structures:wither_coated","Revestido em Wither","Arma",1,"Wither Coated"],["minecraft:aqua_affinity","Afinidade Aquática","Armadura",1,"Aqua Affinity"],["minecraft:thorns","Espinhos","Armadura",3,"Thorns"],["minecraft:swift_sneak","Furtividade Veloz","Armadura",3,"Swift Sneak"],["minecraft:frost_walker","Passos Gelados","Armadura",2,"Frost Walker"],["minecraft:depth_strider","Passos Profundos","Armadura",3,"Depth Strider"],["minecraft:feather_falling","Peso-Pena","Armadura",4,"Feather Falling"],["minecraft:protection","Proteção","Armadura",4,"Protection"],["minecraft:blast_protection","Proteção contra Explosões","Armadura",4,"Blast Protection"],["minecraft:fire_protection","Proteção contra Fogo","Armadura",4,"Fire Protection"],["minecraft:projectile_protection","Proteção contra Projéteis","Armadura",4,"Projectile Protection"],["minecraft:respiration","Respiração","Armadura",3,"Respiration"],["minecraft:soul_speed","Velocidade das Almas","Armadura",3,"Soul Speed"],["nova_structures:traveler","Andarilho","Armadura",3,"Traveler"],["nova_structures:antidote","Antídoto","Armadura",1,"Antidote"],["nova_structures:wax_wings","Asas Enceradas","Armadura",1,"Wax Wings"],["nova_structures:outreach","Extensão","Armadura",4,"Outreach"],["dungeons_arise:purification","Purificação","Armadura",3,"Purification"],["buddycards:rapid_recovery","Recuperação Rápida","Armadura",2,"Rapid Recovery"],["minecraft:efficiency","Eficiência","Ferramenta",5,"Efficiency"],["minecraft:fortune","Fortuna","Ferramenta",3,"Fortune"],["minecraft:silk_touch","Toque Suave","Ferramenta",1,"Silk Touch"],["kaleidoscope_cookery:sweep","Colheita Ampla","Ferramenta",3,"Sweep"],["kaleidoscope_cookery:quick_knife","Faca Ágil","Ferramenta",2,"Quick Knife"],["minecraft:flame","Chama","Arco",1,"Flame"],["minecraft:power","Força","Arco",5,"Power"],["minecraft:punch","Impacto","Arco",2,"Punch"],["minecraft:infinity","Infinidade","Arco",1,"Infinity"],["nova_structures:piercing","Rompimento","Arco",4,"Blowthrough"],["nova_structures:multishot","Tiro Triplo","Arco",1,"Tri-Shot"],["minecraft:multishot","Disparo Múltiplo","Besta",1,"Multishot"],["minecraft:piercing","Perfuração","Besta",4,"Piercing"],["minecraft:quick_charge","Recarga Rápida","Besta",3,"Quick Charge"],["nova_structures:gravity","Gravidade","Besta",3,"Gravity"],["nova_structures:power","Potência","Besta",5,"Might"],["nova_structures:ghasted","Rajada de Ghast","Besta",3,"Ghasted"],["dungeons_arise:voltaic_shot","Tiro Voltaico","Besta",1,"Voltaic Shot"],["minecraft:channeling","Condutividade","Tridente",1,"Channeling"],["minecraft:riptide","Correnteza","Tridente",3,"Riptide"],["minecraft:impaling","Empalamento","Tridente",5,"Impaling"],["minecraft:loyalty","Lealdade","Tridente",3,"Loyalty"],["minecraft:density","Densidade","Maça",5,"Density"],["minecraft:wind_burst","Investida","Maça",3,"Wind Burst"],["minecraft:breach","Ruptura","Maça",4,"Breach"],["minecraft:lure","Isca","Pesca",3,"Lure"],["minecraft:luck_of_the_sea","Sorte do Mar","Pesca",3,"Luck of the Sea"],["minecraft:unbreaking","Inquebrável","Qualquer item",3,"Unbreaking"],["minecraft:mending","Remendo","Qualquer item",1,"Mending"],["nova_structures:photosynthesis","Fotossíntese","Qualquer item",1,"Photosynthesis"],["spell_power:haste","Aceleração de Feitiço","Magia",5,"Spell Haste"],["spell_power:soulfrost","Almagelo","Magia",5,"Soulfrost"],["spell_power:critical_damage","Amplificar Feitiço","Magia",5,"Amplify Spell"],["spell_power:energize","Energizar","Magia",5,"Energize"],["spell_power:sunfire","Fogo Solar","Magia",5,"Sunfire"],["spell_engine:spell_infinity","Magia Infinita","Magia",1,"Spell Infinity"],["spell_power:spell_power","Poder de Feitiço","Magia",5,"Spell Power"],["spell_power:magic_protection","Proteção Mágica","Magia",4,"Magic Protection"],["spell_power:critical_chance","Volatilidade de Feitiço","Magia",5,"Spell Volatility"],["minecraft:vanishing_curse","Maldição do Desaparecimento","Maldição",1,"Curse of Vanishing"],["minecraft:binding_curse","Maldição do Ligamento","Maldição",1,"Curse of Binding"],["passablefoliage:leaf_walker","Andarilho da Folha","Maldição",1,"Leaf Walker"],["nova_structures:conductivity_curse","Maldição da Condutividade","Maldição",1,"Curse of Conductivity"],["dungeons_arise:lolths_curse","Maldição de Lolth","Maldição",1,"Curse of Lolth"],["buddycards:extra_page","Página Extra","Outros",7,"Extra Page"]];
 const EN={};MODPACK.forEach(m=>EN[m[0]]=m[4]);
@@ -597,27 +597,28 @@ function renderAllViews(){calcCv();fixOrderAll();renderMenu();renderSvc();render
 calcCv();renderAllViews();show(location.hash.slice(1));loadInfo();
 
 /* ---------- Modo dono (GitHub) ---------- */
-const GH={tok:'',owner:EMBED.gh.owner,repo:EMBED.gh.repo,path:EMBED.gh.path};
-async function ghReq(method,body){
- const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`+(method==='GET'?'?t='+Date.now():''),{method,cache:'no-store',
-  headers:{Authorization:'Bearer '+GH.tok,Accept:'application/vnd.github+json'},body:body?JSON.stringify(body):undefined});
- if(!r.ok)throw r.status;return r.json()}
-const ghErr=e=>e===401?'Chave inválida ou expirada.':(e===403||e===404)?'A chave não tem permissão de escrita neste repositório.':'Não foi possível falar com o GitHub. Tente de novo.';
+/* senha conferida e publicação feitas pela função /api/dono na Vercel; a chave do GitHub nunca vem ao navegador */
+let senha='';
+async function dono(acao,extra){
+ const r=await fetch('/api/dono',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({acao,senha,...extra})});
+ let d={};try{d=await r.json()}catch(e){}
+ if(!r.ok)throw{status:r.status,erro:d.erro,gh:d.status};return d}
+const donoErr=e=>e.status===401?'Senha errada.':e.status===503?'O site ainda não está configurado: falta a senha ou a chave nas configurações da Vercel.':e.erro==='github'?(e.gh===401?'A chave do GitHub guardada na Vercel expirou ou é inválida.':(e.gh===403||e.gh===404)?'A chave do GitHub guardada na Vercel não tem permissão de escrita neste repositório.':'O GitHub não respondeu. Tente de novo.'):'Não foi possível falar com o site. Tente de novo.';
 function enterOwner(){isOwner=true;views=['cardapio','pedido','servicos','compra','comissao','tabela','regras'];
  $('#pubBox').hidden=false;$('#ownerLogin').hidden=true;$('#notes').hidden=false;$('#notesView').hidden=true;
  const dr=load('ench-draft',null);if(dr){cfg=sanitize(dr);pending=1;renderAllViews();setPub('Rascunho não publicado recuperado.','warn')}
  show('tabela')}
-GH.tok=load('ench-gh','');
-if(GH.tok)setTimeout(enterOwner,0);
+store('ench-gh','');
+senha=load('ench-senha','');
+if(senha)setTimeout(enterOwner,0);
 else if(location.hash==='#dono'||EMBED.dono){$('#ownerLogin').hidden=false;$('#ghTok').focus()}
-$('#ghIn').onclick=async()=>{const t=$('#ghTok').value.trim();if(!t)return;$('#ghMsg').textContent='Verificando…';GH.tok=t;
- try{await ghReq('GET');store('ench-gh',t);$('#ghTok').value='';$('#ghMsg').textContent='';enterOwner()}catch(e){GH.tok='';$('#ghMsg').textContent=ghErr(e)}};
-$('#ghOut').onclick=()=>{store('ench-gh','');GH.tok='';isOwner=false;location.hash='';location.reload()};
+const entrar=async()=>{const t=$('#ghTok').value;if(!t)return;$('#ghMsg').textContent='Verificando…';$('#ghIn').disabled=true;senha=t;
+ try{await dono('entrar');store('ench-senha',t);$('#ghTok').value='';$('#ghMsg').textContent='';enterOwner()}catch(e){senha='';$('#ghMsg').textContent=donoErr(e)}$('#ghIn').disabled=false};
+$('#ghIn').onclick=entrar;$('#ghTok').addEventListener('keydown',e=>{if(e.key==='Enter')entrar()});
+$('#ghOut').onclick=()=>{store('ench-senha','');senha='';isOwner=false;location.hash='';location.reload()};
 $('#pubBtn').onclick=async()=>{const b=$('#pubBtn');b.disabled=true;setPub('Publicando…');
- try{const cur=await ghReq('GET');const bytes=new TextEncoder().encode(JSON.stringify(cfg,null,1));let bin='';bytes.forEach(x=>bin+=String.fromCharCode(x));
-  await ghReq('PUT',{message:'Atualiza preços pelo modo dono',content:btoa(bin),sha:cur.sha});
-  pending=0;store('ench-draft',null);setPub('Publicado! Os clientes veem em 1 a 10 minutos.','on')}
- catch(e){setPub(ghErr(e),'warn')}b.disabled=false};
+ try{await dono('publicar',{cfg});pending=0;store('ench-draft',null);setPub('Publicado! Os clientes veem em 1 a 10 minutos.','on')}
+ catch(e){setPub(donoErr(e),'warn');if(e.status===401){store('ench-senha','')}}b.disabled=false};
 window.addEventListener('beforeunload',e=>{if(isOwner&&pending){e.preventDefault();e.returnValue=''}});
 
 /* ---------- Preços ao vivo ---------- */
