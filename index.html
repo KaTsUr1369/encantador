@@ -160,6 +160,8 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 .foot{padding:8px max(5vw,16px) 28px;text-align:center}
 .linkbtn{background:none;border:0;color:var(--mut);font-size:14px;font-weight:600;cursor:pointer;padding:10px 14px;min-height:44px;border-radius:999px;text-decoration:underline;text-underline-offset:3px}
 @media(hover:hover) and (pointer:fine){.linkbtn:hover{color:var(--em2);background:var(--soft)}}
+.lvc{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}.lvc label{display:inline-flex;align-items:center;gap:5px}.lvc label span{font-size:13px;font-weight:700;color:var(--em2);white-space:nowrap}.lvc input.num{width:76px}.lvc small{color:var(--mut);font-size:13px;white-space:nowrap}
+@media(min-width:641px){.lvc{flex-wrap:nowrap}}
 .toast{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;z-index:9;display:flex;align-items:center;gap:14px;transform:translate(-50%,100%);background:var(--band2);color:#fff;padding:10px 20px;border-radius:999px;box-shadow:0 8px 24px rgb(0 0 0/.4);opacity:0;visibility:hidden;transition:transform 200ms var(--ease-out),opacity 200ms var(--ease-out),visibility 200ms}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-duration:250ms}
 .toast button{background:none;border:0;color:var(--em2);font-weight:700;cursor:pointer;padding:4px 6px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
@@ -272,7 +274,7 @@ h1,h2{text-wrap:balance}
  </div>
  <div class="cols">
   <div class="card full"><h2>Encantamentos</h2>
-   <p class="hint">Cada nível é um encantamento feito na mesa. Preço de 1 nível = preço por nível × multiplicador do nível (tabela ao lado). Categoria agrupa no cardápio; digite um nome novo para criar outra. Preço 0 aparece como “A definir”. A ficha de cada um (o que faz, itens que aceitam) vem do modpack.</p>
+   <p class="hint">Cada nível é um encantamento feito na mesa. Preço de 1 nível = preço por nível × multiplicador do nível (tabela ao lado). Categoria agrupa no cardápio; digite um nome novo para criar outra. Preço 0 aparece como “A definir”. A ficha de cada um (o que faz, itens que aceitam) vem do modpack. Para cobrar valores diferentes, clique em <b>Mudar por nível</b>: cada campo é quanto custa subir para aquele nível. Ex.: I = 1, + II = 1, + III = 2 dá 4 no III.</p>
    <input type="search" id="enSearch" name="enSearch" autocomplete="off" spellcheck="false" placeholder="Buscar encantamento ou categoria…" aria-label="Buscar encantamento">
    <div class="scroll tall" style="margin-top:10px"><table id="enchT" class="stack"></table></div>
    <div class="row"><button class="btn ghost" id="addEn">+ Encantamento</button><button class="btn ghost" id="addMiss">+ Adicionar os que faltam do modpack</button></div>
@@ -353,7 +355,7 @@ function sanitize(c){
  if(Array.isArray(c.coinN)&&c.coinN.length>=2)o.coinN=c.coinN.slice(0,7).map(String);
  o.rates=o.coinN.slice(1).map((_,i)=>Math.max(1,num(Array.isArray(c.rates)?c.rates[i]:10,10)));
  const nc=o.coinN.length;
- if(Array.isArray(c.ench))o.ench=c.ench.map(e=>{const r={n:String(e.n??''),g:String(e.g??''),max:Math.min(MAXL,Math.max(1,Math.trunc(num(e.max,1)))),v:Math.max(0,num(e.v)),c:ix(e.c,nc)};if(e.id)r.id=String(e.id);if(e.rm!=null&&e.rm!=='')r.rm=Math.max(0,num(e.rm));return r});
+ if(Array.isArray(c.ench))o.ench=c.ench.map(e=>{const r={n:String(e.n??''),g:String(e.g??''),max:Math.min(MAXL,Math.max(1,Math.trunc(num(e.max,1)))),v:Math.max(0,num(e.v)),c:ix(e.c,nc)};if(e.id)r.id=String(e.id);if(e.rm!=null&&e.rm!=='')r.rm=Math.max(0,num(e.rm));if(Array.isArray(e.p)&&e.p.length){r.p=e.p.map(v=>Math.max(0,num(v)));fitP(r)}return r});
  o.lvMul=Array.isArray(c.lvMul)?c.lvMul.slice(0,MAXL).map(v=>Math.max(0,num(v,1))):o.lvMul;
  const fx=a=>a.map(u=>({n:String(u.n??''),d:String(u.d??''),v:Math.max(0,num(u.v)),c:ix(u.c,nc)}));
  if(Array.isArray(c.svcs))o.svcs=fx(c.svcs);
@@ -363,6 +365,8 @@ function sanitize(c){
  o.round=['up','near','down','none'].includes(c.round)?c.round:'up';
  o.notes=String(c.notes??'');fixLv(o);return o;
 }
+/* preço próprio de cada nível (e.p): quanto custa subir para aquele nível; a lista acompanha o nível máximo */
+function fitP(e){if(!e.p)return;e.p.length=Math.min(e.p.length,e.max);while(e.p.length<e.max)e.p.push(e.p[e.p.length-1]||0)}
 function fixLv(o){const need=Math.max(5,...o.ench.map(e=>e.max));while(o.lvMul.length<need)o.lvMul.push(1)}
 let cfg=sanitize(EMBED&&EMBED.cfg||load('ench-cfg',DEF));
 let order=load('ench-order',[]);
@@ -384,7 +388,7 @@ const pt=v=>v>0?mix(rnd(v)):TBD;
 /* preço em moedas com as imagens do jogo (tabelas) */
 const coins=v=>{if(!(v>0))return`<span class="tbd">${TBD}</span>`;const p=split(rnd(v)),t=mix(rnd(v));return`<span class="cv" title="${esc(t)}"><span class="sr">${esc(t)}</span>${p.map(([n,c])=>`<span aria-hidden="true">${fmt(n)}${cimg(c)}</span>`).join('')}</span>`};
 /* preço de 1 nível k (1 = nível I) e de subir de fr até to */
-const lvP=(e,k)=>e?e.v*cv[e.c]*(cfg.lvMul[k-1]??1):0;
+const lvP=(e,k)=>!e?0:e.p?(e.p[k-1]||0)*cv[e.c]:e.v*cv[e.c]*(cfg.lvMul[k-1]??1);
 const encCost=(e,fr,to)=>{let s=0;for(let k=fr+1;k<=to;k++)s+=lvP(e,k);return s};
 const grpOf=e=>e.g||'Outros';
 const isCurse=e=>grpOf(e)==='Maldição';
@@ -535,8 +539,11 @@ const cs=c=>cfg.coinN.map((n,i)=>`<option value="${i}"${i==c?' selected':''}>${e
 const inp=(a,i,k,v,extra='')=>`<input data-a="${a}" data-i="${i}" data-k="${k}" value="${esc(v)}" ${extra}>`;
 const del=(a,i)=>`<button class="x" data-rm="${a}" data-i="${i}" aria-label="Remover">×</button>`;
 const td=(l,h)=>`<td data-l="${l}">${h}</td>`;
+/* preço por nível no modo dono: um valor só para todos, ou um valor para cada nível */
+const lvTot=(e,i)=>`Até ${rom(e.max)}: ${esc(pt(encCost(e,0,e.max)))}`;
+const lvCell=(e,i)=>`<div class="lvc">${e.p?e.p.map((v,k)=>`<label><span>${k?'+ ':''}${rom(k+1)}</span><input class="num" type="number" step="any" min="0" data-pl="${i}" data-lk="${k}" value="${v}" aria-label="${esc(nm(e))}, preço do nível ${rom(k+1)}"></label>`).join(''):inp('ench',i,'v',e.v,'class="num" type="number" step="any" min="0" aria-label="Preço de cada nível"')}${e.max>1||e.p?`<button class="btn ghost sm" data-plt="${i}">${e.p?'Preço único':'Mudar por nível'}</button>`:''}<small id="lt${i}">${e.p?lvTot(e,i):''}</small></div>`;
 function renderEnch(){const q=norm($('#enSearch').value.trim());
- $('#enchT').innerHTML='<thead><tr><th>Encantamento</th><th>Categoria</th><th>Nível máx.</th><th>Preço por nível</th><th>Moeda</th><th>Retirar (só maldição)</th><th></th></tr></thead><tbody>'+cfg.ench.map((e,i)=>(q&&!norm(e.n+' '+e.g).includes(q))?'':`<tr>${td('Encantamento',inp('ench',i,'n',e.n))}${td('Categoria',inp('ench',i,'g',e.g,'list="ecats"'))}${td('Nível máx.',inp('ench',i,'max',e.max,`class="num" type="number" min="1" max="${MAXL}"`))}${td('Preço por nível',inp('ench',i,'v',e.v,'class="num" type="number" step="any" min="0"'))}${td('Moeda',`<select data-a="ench" data-i="${i}" data-k="c">${cs(e.c)}</select>`)}${td('Retirar',isCurse(e)?inp('ench',i,'rm',e.rm??0,'class="num" type="number" step="any" min="0"'):'<span class="hint">—</span>')}<td>${del('ench',i)}</td></tr>`).join('')+'</tbody>'+
+ $('#enchT').innerHTML='<thead><tr><th>Encantamento</th><th>Categoria</th><th>Nível máx.</th><th>Preço por nível</th><th>Moeda</th><th>Retirar (só maldição)</th><th></th></tr></thead><tbody>'+cfg.ench.map((e,i)=>(q&&!norm(e.n+' '+e.g).includes(q))?'':`<tr>${td('Encantamento',inp('ench',i,'n',e.n))}${td('Categoria',inp('ench',i,'g',e.g,'list="ecats"'))}${td('Nível máx.',inp('ench',i,'max',e.max,`class="num" type="number" min="1" max="${MAXL}"`))}${td('Preço por nível',lvCell(e,i))}${td('Moeda',`<select data-a="ench" data-i="${i}" data-k="c">${cs(e.c)}</select>`)}${td('Retirar',isCurse(e)?inp('ench',i,'rm',e.rm??0,'class="num" type="number" step="any" min="0"'):'<span class="hint">—</span>')}<td>${del('ench',i)}</td></tr>`).join('')+'</tbody>'+
  `<datalist id="ecats">${cats().map(g=>`<option value="${esc(g)}">`).join('')}</datalist>`;
  const miss=MODPACK.filter(([id])=>!cfg.ench.some(e=>e.id===id)).length;$('#addMiss').hidden=!miss;$('#addMiss').textContent=`+ Adicionar os ${miss} que faltam do modpack`}
 function renderCfg(){
@@ -551,13 +558,15 @@ const TXT=new Set(['n','g','d']);
 const tab=$('#v-tabela');
 tab.addEventListener('input',e=>{if(!isOwner)return;const t=e.target;
  if(t.dataset.rate!=null)cfg.rates[t.dataset.rate]=Math.max(1,+t.value||1);
+ else if(t.dataset.pl!=null){const e=cfg.ench[t.dataset.pl];e.p[t.dataset.lk]=Math.max(0,num(t.value));$('#lt'+t.dataset.pl).innerHTML=lvTot(e)}
  else if(t.dataset.lv!=null)cfg.lvMul[t.dataset.lv]=Math.max(0,num(t.value,1));
  else if(t.dataset.a){const o=cfg[t.dataset.a][t.dataset.i],k=t.dataset.k;
-  if(TXT.has(k))o[k]=t.value;else if(k==='max')o.max=Math.min(MAXL,Math.max(1,Math.trunc(+t.value)||1));else o[k]=Math.max(0,+t.value||0)}
+  if(TXT.has(k))o[k]=t.value;else if(k==='max'){if(!t.value)return;o.max=Math.min(MAXL,Math.max(1,Math.trunc(+t.value)||1));fitP(o)}else o[k]=Math.max(0,+t.value||0)}
  else if(t.id==='round')cfg.round=t.value;
  else if(t.id==='enSearch')return renderEnch();else return;
  cfgChanged()});
-tab.addEventListener('change',e=>{const d=e.target.dataset;if(d.a==='ench'&&d.k==='max'){const n=cfg.lvMul.length;fixLv(cfg);if(cfg.lvMul.length!==n)renderCfg()}if(d.a==='ench'&&d.k==='g')renderEnch()});
+tab.addEventListener('change',e=>{const d=e.target.dataset;if(d.a==='ench'&&d.k==='c'&&cfg.ench[d.i].p)$('#lt'+d.i).innerHTML=lvTot(cfg.ench[d.i]);if(d.a==='ench'&&d.k==='max'){renderEnch();const n=cfg.lvMul.length;fixLv(cfg);if(cfg.lvMul.length!==n)renderCfg()}if(d.a==='ench'&&d.k==='g')renderEnch()});
+tab.addEventListener('click',e=>{const i=e.target.dataset.plt;if(i==null||!isOwner)return;const x=cfg.ench[i];if(x.p)delete x.p;else x.p=Array.from({length:x.max},(_,k)=>x.v*(cfg.lvMul[k]??1));renderEnch();cfgChanged();$(`#enchT [data-pl="${i}"],#enchT [data-i="${i}"][data-k="v"]`)?.focus()});
 tab.addEventListener('click',e=>{const t=e.target;if(!t.dataset.rm||!isOwner)return;const a=t.dataset.rm,i=+t.dataset.i;cfg[a].splice(i,1);
  const kind=a==='ench'?'enc':a==='svcs'?'svc':a==='combos'?'combo':null;
  if(kind)order=order.filter(L=>{if(L.k!==kind)return true;if(L.i===i)return false;if(L.i>i)L.i--;return true});
@@ -577,7 +586,7 @@ let arm=0;$('#reset').onclick=e=>{const b=e.target;if(!arm){arm=1;b.textContent=
 function renderRules(){
  const conv=cfg.coinN.slice(1).map((n,i)=>`1 ${esc(n)} = ${fmt(cfg.rates[i])} ${esc(cfg.coinN[i])}`).join(' · ');
  const muls=cfg.lvMul.some(m=>m!==1)?`<li>Multiplicador por nível: ${cfg.lvMul.map((m,k)=>`${rom(k+1)} ×${fmt(m)}`).join(', ')}.</li>`:'';
- $('#rulesList').innerHTML=`<li>Encantar é feito um nível por vez: ${nameLang==='en'?'Sharpness':'Afiação'} V = 5 encantamentos (I, II, III, IV e V).</li><li>O preço de cada nível é o preço por nível do encantamento${cfg.lvMul.some(m=>m!==1)?' × o multiplicador do nível':''}. Do zero até o nível escolhido, somam-se todos os níveis.</li>${muls}<li>Se o item já tem o encantamento, ou se você traz o livro, o nível que você já tem conta como nível atual: paga só os níveis que faltam.</li><li>Cada encantamento só vai nos itens que o aceitam (veja no <b>i</b> da aba Encantamentos). Encantamentos marcados “Não junta com” não ficam no mesmo item.</li><li>Maldições: o encantador pode <b>pôr</b> uma maldição no item (preço por nível, como qualquer encantamento) ou <b>retirar</b> uma maldição que o item já tem (preço fixo de cada maldição, na aba Encantamentos → Maldição).</li><li>Remendo no Noveris não conserta com XP: ele carrega um bônus (veja no <b>i</b> do Remendo).</li><li>Combos são pacotes com preço fechado (veja na aba Serviços ou em Fazer pedido → + Combo).</li><li>Serviços (separar ou fundir livros, atenuar o brilho) têm preço fixo por vez.</li><li>“${TBD}” = o preço ainda não foi definido pelo encantador.</li><li>${conv}.</li>`;
+ $('#rulesList').innerHTML=`<li>Encantar é feito um nível por vez: ${nameLang==='en'?'Sharpness':'Afiação'} V = 5 encantamentos (I, II, III, IV e V).</li><li>${cfg.ench.some(e=>e.p)?'Alguns encantamentos têm um preço diferente em cada nível; nos outros, todos os níveis custam igual':'O preço de cada nível é o preço por nível do encantamento'}${cfg.lvMul.some(m=>m!==1)?' × o multiplicador do nível':''}. Do zero até o nível escolhido, somam-se todos os níveis.</li>${muls}<li>Se o item já tem o encantamento, ou se você traz o livro, o nível que você já tem conta como nível atual: paga só os níveis que faltam.</li><li>Cada encantamento só vai nos itens que o aceitam (veja no <b>i</b> da aba Encantamentos). Encantamentos marcados “Não junta com” não ficam no mesmo item.</li><li>Maldições: o encantador pode <b>pôr</b> uma maldição no item (preço por nível, como qualquer encantamento) ou <b>retirar</b> uma maldição que o item já tem (preço fixo de cada maldição, na aba Encantamentos → Maldição).</li><li>Remendo no Noveris não conserta com XP: ele carrega um bônus (veja no <b>i</b> do Remendo).</li><li>Combos são pacotes com preço fechado (veja na aba Serviços ou em Fazer pedido → + Combo).</li><li>Serviços (separar ou fundir livros, atenuar o brilho) têm preço fixo por vez.</li><li>“${TBD}” = o preço ainda não foi definido pelo encantador.</li><li>${conv}.</li>`;
  $('#notesView').textContent=cfg.notes||'Nenhuma regra extra.';
  if(document.activeElement!==$('#notes'))$('#notes').value=cfg.notes;
 }
