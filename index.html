@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1f2338">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Preço de Venda de Encantamento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +19,7 @@
 --mut:#a5a8bd;--line:#353a54;--band:#1f2338;--band2:#2b3050;
 --em:#a68bff;--em-ink:#1a1033;--em2:#c7b6ff;--glow:166 139 255;
 --soft:#2a2f47;--warn:#e8c03a;
---px:"Fraunces",Georgia,serif;--tx:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--ease-out:cubic-bezier(.23,1,.32,1);--px:"Fraunces",Georgia,serif;--tx:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 --g-arma:#e07a5f;--g-armadura:#6fa8dc;--g-ferramenta:#d9b45a;--g-arco:#7fbf7f;--g-besta:#5fbfae;--g-tridente:#4fa3c7;--g-maca:#b98b6a;--g-pesca:#5b9bd5;--g-qualquer:#c9ced6;--g-magia:#b48cff;--g-maldicao:#d65b5b;--g-outros:#8f95ad}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -36,7 +37,7 @@ header h1{font:600 clamp(34px,5.5vw,56px)/1.05 var(--px);letter-spacing:-.015em;
 .wrap{max-width:1240px;margin:0 auto}
 nav{grid-column:1/-1;display:flex;gap:2px;flex-wrap:wrap;margin-top:6px}
 nav button{background:transparent;color:#c4c6d8;border:0;border-radius:12px 12px 0 0;padding:12px 20px;font:600 17px var(--tx);cursor:pointer;min-height:46px}
-nav button:hover{color:#fff;background:var(--band2)}
+@media(hover:hover) and (pointer:fine){nav button:hover{color:#fff;background:var(--band2)}}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
 select,input:not([type=checkbox]),textarea{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-height:42px;width:100%}
@@ -44,12 +45,12 @@ select:hover,input:not([type=checkbox]):hover{border-color:var(--mut)}
 textarea{min-height:140px;resize:vertical}
 :focus-visible{outline:3px solid var(--em);outline-offset:2px}
 .btn{background:var(--em);color:var(--em-ink);border:0;border-radius:999px;padding:10px 22px;min-height:44px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px -8px rgb(var(--glow)/.7)}
-.btn:hover{background:#b9a2ff}.btn:active{transform:translateY(1px)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#b9a2ff}}
 .btn:disabled{opacity:.6;cursor:wait}
-.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}.ghost:hover{background:var(--soft);border-color:var(--mut)}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}@media(hover:hover) and (pointer:fine){.ghost:hover{background:var(--soft);border-color:var(--mut)}}
 .sm{padding:6px 14px;min-height:36px;font-size:15px;white-space:nowrap}
 .x{background:transparent;border:0;color:var(--mut);cursor:pointer;min-width:44px;min-height:44px;font-size:22px;border-radius:50%}
-.x:hover{color:#e06b6b;background:var(--soft)}
+@media(hover:hover) and (pointer:fine){.x:hover{color:#e06b6b;background:var(--soft)}}
 .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
 .mcat{display:flex;align-items:center;gap:12px;font:500 24px var(--px);color:var(--mut);margin:34px 0 0}
@@ -72,7 +73,7 @@ h2{font-size:23px;margin-bottom:12px}h3{font-size:18px;margin:22px 0 8px}
 .mt-tab tr.info>td,.mt-tab tr.info:hover>td{background:var(--soft);text-align:left;border-left:0;font-weight:400}
 .en{display:flex;align-items:flex-start;gap:8px}
 .ib{background:transparent;border:1.5px solid var(--line);color:var(--em2);border-radius:999px;width:28px;height:28px;flex:none;font:700 14px/1 var(--px);cursor:pointer;margin-top:1px}
-.ib:hover,.ib[aria-expanded=true]{background:var(--em);border-color:var(--em);color:var(--em-ink)}
+@media(hover:hover) and (pointer:fine){.ib:hover{background:var(--em);border-color:var(--em);color:var(--em-ink)}}.ib[aria-expanded=true]{background:var(--em);border-color:var(--em);color:var(--em-ink)}
 .en small{display:block;font-weight:400;color:var(--mut);font-size:13px}
 .en .tg{font-size:12px;font-weight:700;letter-spacing:.02em;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap;margin-left:4px;vertical-align:1px}
 .en .tg.cu{color:#ff9b9b;border-color:#6a3440}.en .tg.tr{color:#f2d27a;border-color:#5f5130}.en .tg.no{color:#ffb38a;border-color:#6a4430}
@@ -110,12 +111,12 @@ img.coin{width:52px;height:52px;image-rendering:pixelated;filter:drop-shadow(0 3
 .pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
 .pick button{background:var(--soft);border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;min-height:42px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .pick button .chip{width:10px;height:10px;box-shadow:none}
-.pick button:hover{border-color:var(--mut)}
+@media(hover:hover) and (pointer:fine){.pick button:hover{border-color:var(--mut)}}
 .pick button[aria-pressed=true]{background:var(--em);color:var(--em-ink);border-color:var(--em)}
 .seg{display:inline-flex;align-items:center;gap:4px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px}
 .seg span{font-size:14px;color:var(--mut);font-weight:600;padding:0 8px 0 10px}
 .seg button{background:transparent;border:0;border-radius:999px;padding:6px 14px;min-height:36px;font-weight:600;color:var(--mut);cursor:pointer}
-.seg button:hover{color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.seg button:hover{color:var(--ink)}}
 .seg button[aria-pressed=true]{background:var(--em);color:var(--em-ink)}
 .step{font-size:21px;margin:0 0 12px}.step.mt{margin-top:28px}
 details.eqd{margin-top:12px}details.eqd summary{cursor:pointer;color:var(--mut);font-size:15px}
@@ -158,10 +159,21 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 .share{background:#2a2350;border:1px solid #4a3f86;border-radius:14px;padding:14px 18px;margin-bottom:20px}
 .foot{padding:8px max(5vw,16px) 28px;text-align:center}
 .linkbtn{background:none;border:0;color:var(--mut);font-size:14px;font-weight:600;cursor:pointer;padding:10px 14px;min-height:44px;border-radius:999px;text-decoration:underline;text-underline-offset:3px}
-.linkbtn:hover{color:var(--em2);background:var(--soft)}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--band2);color:#fff;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 8px 24px rgb(0 0 0/.4)}
-.toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}header h1{animation:none;background-position:0 0}}
+@media(hover:hover) and (pointer:fine){.linkbtn:hover{color:var(--em2);background:var(--soft)}}
+.toast{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;z-index:9;display:flex;align-items:center;gap:14px;transform:translate(-50%,100%);background:var(--band2);color:#fff;padding:10px 20px;border-radius:999px;box-shadow:0 8px 24px rgb(0 0 0/.4);opacity:0;visibility:hidden;transition:transform 200ms var(--ease-out),opacity 200ms var(--ease-out),visibility 200ms}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-duration:250ms}
+.toast button{background:none;border:0;color:var(--em2);font-weight:700;cursor:pointer;padding:4px 6px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+/* toque dos botões: afunda na hora, volta macio; a cor muda sem piscar */
+button,summary,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn,.x,.ib,.linkbtn,.pick button,.seg button,nav button,.toast button{transition:transform 160ms var(--ease-out),background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.btn:active,.linkbtn:active,.pick button:active,.seg button:active,nav button:active,.toast button:active{transform:scale(.97)}
+.x:active,.ib:active{transform:scale(.9)}
+nav button{transform-origin:50% 100%}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+h1,h2{text-wrap:balance}
+.skip{position:absolute;left:16px;top:8px;z-index:10;background:var(--em);color:var(--em-ink);padding:10px 18px;border-radius:999px;font-weight:700;transform:translateY(-200%)}.skip:focus{transform:none}
+#conteudo:focus{outline:none}
+@media(prefers-reduced-motion:reduce){header h1{animation:none;background-position:0 0}.btn:active,.x:active,.ib:active,.linkbtn:active,.pick button:active,.seg button:active,nav button:active,.toast button:active{transform:none}.toast,.toast.on{transform:translate(-50%,0)}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.res{position:static}.inf{grid-template-columns:1fr}}
 @media(max-width:640px){header .wrap{grid-template-columns:1fr}.status{grid-column:1;grid-row:auto;justify-self:start;margin:0 0 12px}
  nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}nav button{flex:none;padding:12px 14px}
@@ -172,14 +184,15 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 </style>
 </head>
 <body>
+<a class="skip" href="#conteudo" onclick="event.preventDefault();document.getElementById('conteudo').focus()">Pular para o conteúdo</a>
 <header class="band"><div class="wrap">
 <h1>Preço de Venda de Encantamento</h1>
 <p class="steps-guide"><span>Veja os preços em <b>Encantamentos</b> e toque em <b>i</b> para ver o que cada encantamento faz.</span><span>Some tudo em <b>Fazer pedido</b>. Pôr ou retirar maldição fica em <b>Maldição</b>; livros e brilho, em <b>Serviços</b>.</span></p>
 <div class="status"><i class="dot" id="dot"></i><span id="stTxt">Carregando preços…</span></div>
-<nav role="tablist" id="nav"></nav>
+<nav role="tablist" id="nav" aria-label="Seções"></nav>
 </div></header>
 
-<main class="band"><div class="wrap">
+<main class="band"><div class="wrap" id="conteudo" role="tabpanel" tabindex="-1">
 <section id="v-cardapio">
  <div class="card" id="ownerLogin" hidden style="margin-bottom:20px;max-width:640px"><h2>Modo dono</h2>
   <p class="hint">Digite a senha do dono deste site. Ela fica salva só neste navegador.</p>
@@ -189,7 +202,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
  <div class="legend" id="legend"></div>
  <h2 class="step mt">Escolha o tipo de encantamento</h2>
  <div class="pick" id="catPick"></div>
- <div class="row"><div class="seg" role="group" aria-label="Idioma dos nomes" id="langSeg"><span>Nomes em</span><button data-lang="pt">Português</button><button data-lang="en">Inglês</button></div><div class="seg" role="group" aria-label="Ordem pela quantidade de níveis" id="sortSeg"><span>Níveis</span><button data-sort="desc">Decrescente</button><button data-sort="asc">Crescente</button></div><input type="search" id="mSearch" placeholder="Busque um encantamento ou um item (ex.: espada, botas)…" aria-label="Buscar encantamento ou item" style="max-width:480px"></div>
+ <div class="row"><div class="seg" role="group" aria-label="Idioma dos nomes" id="langSeg"><span>Nomes em</span><button data-lang="pt">Português</button><button data-lang="en">Inglês</button></div><div class="seg" role="group" aria-label="Ordem pela quantidade de níveis" id="sortSeg"><span>Níveis</span><button data-sort="desc">Decrescente</button><button data-sort="asc">Crescente</button></div><input type="search" id="mSearch" name="mSearch" autocomplete="off" spellcheck="false" placeholder="Busque um encantamento ou um item (ex.: espada, botas)…" aria-label="Buscar encantamento ou item" style="max-width:480px"></div>
  <div id="menu"></div>
 </section>
 
@@ -200,10 +213,10 @@ th{font-size:14px;color:var(--mut);font-weight:600}
   <h2 class="step mt">2. Escolha os detalhes</h2>
   <div id="lines"></div>
  </div>
- <aside class="card res" aria-live="polite">
+ <aside class="card res">
   <h2 class="step">3. Total a pagar</h2>
-  <label class="xd">Desconto no pedido (%)<input type="number" id="xDisc" min="0" max="100" step="any" placeholder="0" inputmode="decimal"></label>
-  <div class="total" id="total">0</div>
+  <label class="xd">Desconto no pedido (%)<input type="number" id="xDisc" name="xDisc" autocomplete="off" min="0" max="100" step="any" placeholder="0" inputmode="decimal"></label>
+  <div class="total" id="total" aria-live="polite">0</div>
   <div class="hint" id="totalSub"></div>
   <div class="stacks" id="stacks"></div>
   <details class="eqd"><summary>Ver o valor em uma moeda só</summary><dl class="eq" id="eq"></dl></details>
@@ -230,8 +243,8 @@ th{font-size:14px;color:var(--mut);font-weight:600}
    <div class="scroll"><table class="mt-tab" id="buyTab"></table></div>
    <div class="row"><button class="btn ghost" id="buyClr">Limpar</button></div>
   </div>
-  <aside class="card res" aria-live="polite"><h2 class="step">2. Total da compra</h2>
-   <div class="total" id="buyTot"></div>
+  <aside class="card res"><h2 class="step">2. Total da compra</h2>
+   <div class="total" id="buyTot" aria-live="polite"></div>
    <p class="hint" id="buyList"></p>
   </aside>
  </div>
@@ -247,7 +260,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
    <p class="hint">Ou digite quanto o cliente pagou, em cada moeda:</p>
    <div class="ccoins" id="comCoins"></div>
   </div>
-  <aside class="card res" aria-live="polite"><h2 class="step">3. Resultado</h2>
+  <aside class="card res"><h2 class="step">3. Resultado</h2>
    <dl class="cres" id="comRes"></dl>
   </aside>
  </div>
@@ -260,7 +273,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
  <div class="cols">
   <div class="card full"><h2>Encantamentos</h2>
    <p class="hint">Cada nível é um encantamento feito na mesa. Preço de 1 nível = preço por nível × multiplicador do nível (tabela ao lado). Categoria agrupa no cardápio; digite um nome novo para criar outra. Preço 0 aparece como “A definir”. A ficha de cada um (o que faz, itens que aceitam) vem do modpack.</p>
-   <input type="search" id="enSearch" placeholder="Buscar encantamento ou categoria…" aria-label="Buscar encantamento">
+   <input type="search" id="enSearch" name="enSearch" autocomplete="off" spellcheck="false" placeholder="Buscar encantamento ou categoria…" aria-label="Buscar encantamento">
    <div class="scroll tall" style="margin-top:10px"><table id="enchT" class="stack"></table></div>
    <div class="row"><button class="btn ghost" id="addEn">+ Encantamento</button><button class="btn ghost" id="addMiss">+ Adicionar os que faltam do modpack</button></div>
   </div>
@@ -307,7 +320,7 @@ th{font-size:14px;color:var(--mut);font-weight:600}
 </section>
 </div></main>
 <footer class="foot"><div class="wrap"><button class="linkbtn" id="donoLink">Entrar no modo dono</button></div></footer>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -356,7 +369,12 @@ let order=load('ench-order',[]);
 let cv=[];const calcCv=()=>{cv=[1];cfg.rates.forEach((r,i)=>cv.push(cv[i]*r))};
 const fmt=n=>(+(+n).toFixed(2)).toLocaleString('pt-BR');
 const rnd=v=>{const r=cfg.round;return r==='up'?Math.ceil(v-1e-9):r==='down'?Math.floor(v+1e-9):r==='near'?Math.round(v):v};
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+const toast=(t,undo)=>{const e=$('#toast');e.textContent=t;if(undo){const b=document.createElement('button');b.textContent='Desfazer';b.onclick=()=>{e.classList.remove('on');undo()};e.append(b)}
+ e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),undo?6000:1800)};
+/* troca só o que mudou: o botão continua o mesmo, então o toque anima até o fim e o foco do teclado não se perde */
+const paint=(el,h)=>{const d=document.createElement('div');d.innerHTML=h;const a=[...el.querySelectorAll('button')],b=[...d.querySelectorAll('button')];
+ if(a.length&&a.length===b.length&&a.every((x,i)=>x.innerHTML===b[i].innerHTML))a.forEach((x,i)=>{for(const n of b[i].getAttributeNames())if(x.getAttribute(n)!==b[i].getAttribute(n))x.setAttribute(n,b[i].getAttribute(n))});
+ else el.innerHTML=h};
 const split=v=>{v=+(+v).toFixed(2);const o=[];for(let c=cv.length-1;c>=0;c--){const n=c?Math.floor(v/cv[c]+1e-9):+v.toFixed(2);if(n){o.push([n,c]);v-=n*cv[c]}}return o};
 const joinE=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:(a[0]||'');
 const mix=v=>{const p=split(v);return p.length?joinE(p.map(([n,c])=>fmt(n)+' '+cfg.coinN[c])):'0 '+cfg.coinN[0]};
@@ -424,7 +442,7 @@ function renderMenu(){
  $('#legend').innerHTML=`<h2 class="lgh">Valor das moedas</h2><div class="rates">`+cfg.coinN.slice(1).map((n,i)=>`<div class="rt"><div class="rtc"><b>${fmt(cfg.rates[i])}</b>${cimg(i)}<span class="eqs">=</span><b>1</b>${cimg(i+1)}</div><small>${fmt(cfg.rates[i])} ${esc(cfg.coinN[i])} = 1 ${esc(n)}</small></div>`).join('')+
   `</div><p class="lgn">Cada nível é <b>um encantamento</b>: ${nameLang==='en'?'Sharpness':'Afiação'} V = 5 encantamentos. Se o item já tem o encantamento, você paga <b>só os níveis que faltam</b>.</p>`;
  const cs=cats();if(selG!=='Todos'&&!cs.includes(selG))selG='Todos';
- $('#catPick').innerHTML=['Todos',...cs].map(g=>`<button data-g="${esc(g)}" aria-pressed="${!q&&g===selG}">${g!=='Todos'?`<i class="chip" style="--c:${gcol(g)}"></i>`:''}${esc(g)}</button>`).join('');
+ paint($('#catPick'),['Todos',...cs].map(g=>`<button data-g="${esc(g)}" aria-pressed="${!q&&g===selG}">${g!=='Todos'?`<i class="chip" style="--c:${gcol(g)}"></i>`:''}${esc(g)}</button>`).join(''));
  const gs={},hits={};
  cfg.ench.forEach((e,i)=>{const g=grpOf(e),x=infoOf(e);
   if(q){const byName=norm(e.n+' '+g+' '+(x?x.en+' '+x.a:'')).includes(q);let it=[];
@@ -499,7 +517,7 @@ $('#addEnc').onclick=()=>{if(!cfg.ench.length)return toast('Nenhum encantamento 
 $('#addCb2').onclick=()=>{if(!cfg.combos.length)return toast('Nenhum combo cadastrado');order.push({k:'combo',i:0,n:1});refresh(1)};
 $('#addRm').onclick=()=>{const i=cfg.ench.findIndex(isCurse);if(i<0)return toast('Nenhuma maldição cadastrada');order.push({k:'rm',i,n:1});refresh(1)};
 $('#addSvc').onclick=()=>{if(!cfg.svcs.length)return toast('Nenhum serviço cadastrado');order.push({k:'svc',i:0,n:1});refresh(1)};
-$('#clear').onclick=()=>{order=[];xd=0;$('#xDisc').value='';store('ench-xd',0);refresh(1)};
+$('#clear').onclick=()=>{const o=order,x=xd;if(!o.length&&!x)return;order=[];xd=0;$('#xDisc').value='';store('ench-xd',0);refresh(1);toast('Pedido limpo',()=>{order=o;xd=x;$('#xDisc').value=x||'';store('ench-xd',x);refresh(1)})};
 if(xd)$('#xDisc').value=xd;
 $('#xDisc').addEventListener('input',e=>{xd=Math.min(100,Math.max(0,num(e.target.value)));store('ench-xd',xd);result()});
 const lineName=L=>{if(L.k==='enc'){const e=cfg.ench[L.i];return`${nm(e)} (${L.fr?rom(L.fr):'Nenhum'} → ${rom(L.to)}, ${L.to-L.fr} ${L.to-L.fr>1?'níveis':'nível'})`}if(L.k==='rm')return'Retirar '+nm(cfg.ench[L.i]);if(L.k==='combo')return'Combo: '+(cfg.combos[L.i]?.n||'?');return cfg.svcs[L.i]?.n||'?'};
@@ -586,16 +604,17 @@ function buyTotals(){let t=0;const ls=[];cfg.buy.forEach((u,i)=>{const q=Math.ma
 function renderBuy(){const box=$('#buyTab');if(box.contains(document.activeElement))return buyTotals();
  box.innerHTML='<thead><tr><th>Insumo</th><th>Preço por unidade</th><th>Qtd</th><th>Subtotal</th></tr></thead><tbody>'+cfg.buy.map((u,i)=>`<tr><td>${esc(u.n)}</td><td>${coins(u.v*cv[u.c])}</td><td><input class="num" type="number" min="0" step="1" inputmode="numeric" data-bq="${i}" value="${num(buyQ[i])||''}" placeholder="0" aria-label="Quantidade de ${esc(u.n)}"></td><td id="bs${i}">—</td></tr>`).join('')+'</tbody>';buyTotals()}
 $('#buyTab').addEventListener('input',e=>{const i=e.target.dataset.bq;if(i==null)return;buyQ[i]=Math.max(0,num(e.target.value));buyTotals()});
-$('#buyClr').onclick=()=>{buyQ=[];$('#buyTab').innerHTML='';renderBuy()};
+$('#buyClr').onclick=()=>{const o=buyQ;if(!o.some(x=>+x))return;const set=v=>{buyQ=v;$('#buyTab').innerHTML='';renderBuy()};set([]);toast('Compra limpa',()=>set(o))};
 
 /* ---------- Abas ---------- */
 const SH=['#comissao','#compra'];const staff=SH.includes(location.hash)||!!load('ench-staff',0);if(SH.includes(location.hash))store('ench-staff',1);
 const NAMES={cardapio:'Encantamentos',pedido:'Fazer pedido',servicos:'Serviços',compra:'Preço de compra',comissao:'Comissão',tabela:'Tabela de preços',regras:'Regras'};
 let views=['cardapio','pedido','servicos','compra','regras'].concat(staff?['comissao']:[]),cur='cardapio';
-function buildNav(){$('#nav').innerHTML=views.map(v=>`<button role="tab" data-t="${v}" aria-selected="${v===cur}">${NAMES[v]}</button>`).join('')}
+function buildNav(){paint($('#nav'),views.map(v=>`<button role="tab" data-t="${v}" aria-controls="conteudo" aria-selected="${v===cur}" tabindex="${v===cur?0:-1}">${NAMES[v]}</button>`).join(''))}
 function show(t){if(!views.includes(t))t='cardapio';cur=t;buildNav();Object.keys(NAMES).forEach(v=>$('#v-'+v).hidden=v!==t);
  if(t==='cardapio')renderMenu();if(t==='servicos')renderSvc();if(t==='regras')renderRules();if(t==='comissao')renderCom();if(t==='compra')renderBuy();if(t==='tabela')renderCfg();
  if(t==='pedido'&&dirty){dirty=0;fixOrderAll();refresh(1)}}
+$('#nav').addEventListener('keydown',e=>{const b=[...$('#nav').children],i=b.indexOf(document.activeElement),k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:b.length-1}[e.key];if(i<0||k==null)return;e.preventDefault();const t=b[(k+b.length)%b.length].dataset.t;$(`#nav [data-t="${t}"]`).click();$(`#nav [data-t="${t}"]`).focus()});
 $('#nav').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;show(t);try{history.replaceState(null,'','#'+t)}catch(x){}});
 function renderAllViews(){calcCv();fixOrderAll();renderMenu();renderSvc();renderRules();renderCom();renderBuy();refresh(1);if(isOwner&&!tab.contains(document.activeElement))renderCfg()}
 calcCv();renderAllViews();show(location.hash.slice(1));loadInfo();
@@ -620,7 +639,7 @@ const entrar=async()=>{const t=$('#ghTok').value;if(!t)return;$('#ghMsg').textCo
  try{await dono('entrar');store('ench-senha',t);$('#ghTok').value='';$('#ghMsg').textContent='';enterOwner()}catch(e){senha='';$('#ghMsg').textContent=donoErr(e)}$('#ghIn').disabled=false};
 $('#ghIn').onclick=entrar;$('#ghTok').addEventListener('keydown',e=>{if(e.key==='Enter')entrar()});
 $('#ghOut').onclick=()=>{store('ench-senha','');senha='';isOwner=false;location.hash='dono';location.reload()};
-$('#donoLink').onclick=()=>{show('cardapio');$('#ownerLogin').hidden=false;window.scrollTo({top:0,behavior:'smooth'});$('#ghTok').focus({preventScroll:true})};
+$('#donoLink').onclick=()=>{show('cardapio');$('#ownerLogin').hidden=false;window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('#ghTok').focus({preventScroll:true})};
 $('#pubBtn').onclick=async()=>{const b=$('#pubBtn');b.disabled=true;setPub('Publicando…');
  try{await dono('publicar',{cfg});pending=0;store('ench-draft',null);setPub('Publicado! Os clientes veem em 1 a 10 minutos.','on')}
  catch(e){setPub(donoErr(e),'warn');if(e.status===401){store('ench-senha','')}}b.disabled=false};
